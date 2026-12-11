@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://jankaristudio.com/sitemap.xml
+Sitemap: https://jansuvidhastudio.mantrikatech.com/sitemap.xml

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Sun, Moon, Menu, X, ChevronLeft, ChevronRight } from 'lucide-react'
+import Link from './Link.jsx'
 
 export const ALL_TABS = [
   { id:'home',    icon:'🏠', label:'Home',               short:'Home' },
@@ -9,10 +10,10 @@ export const ALL_TABS = [
   { id:'upi',     icon:'💳', label:'UPI Checker',        short:'UPI' },
   { id:'pnr',     icon:'🚂', label:'Train PNR',          short:'PNR' },
   { id:'jobs',    icon:'💼', label:'Govt Jobs',          short:'Jobs' },
-  { id:'sarkari', icon:'📋', label:'Sarkari Results',    short:'Results' },
+  { id:'sarkari', icon:'📋', label:'Exam Results',       short:'Results' },
   { id:'ration',  icon:'🍱', label:'Ration Card',        short:'Ration' },
   { id:'voter',   icon:'🗳️', label:'Voter ID',          short:'Voter ID' },
-  { id:'aadhar',  icon:'🔐', label:'Aadhar Services',    short:'Aadhar' },
+  { id:'aadhar',  icon:'🔐', label:'Aadhaar Services',   short:'Aadhaar' },
 ]
 
 export default function Navbar({ isDark, toggleTheme, activeTab, setActiveTab }) {
@@ -41,7 +42,7 @@ export default function Navbar({ isDark, toggleTheme, activeTab, setActiveTab })
           borderBottom: isDark ? '1px solid rgba(255,255,255,0.07)' : '1px solid #e2e8f0',
         }}>
         <div className="max-w-6xl mx-auto px-4 flex items-center justify-between">
-          <button onClick={() => setActiveTab('home')} className="flex items-center gap-2 group">
+          <Link to="home" onNavigate={setActiveTab} aria-label="JanSuvidhaStudio home" className="flex items-center gap-2 group">
             <div className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-black text-sm"
               style={{ background:'linear-gradient(135deg,#f97316,#16a34a)' }}>JS</div>
             <div className="leading-none hidden sm:block">
@@ -51,7 +52,7 @@ export default function Navbar({ isDark, toggleTheme, activeTab, setActiveTab })
               </div>
               <div className="text-[9px] tracking-widest uppercase" style={{ color:'#94a3b8' }}>India's Info Hub</div>
             </div>
-          </button>
+          </Link>
 
           <div className="flex items-center gap-2">
             <button onClick={toggleTheme} aria-label="Toggle theme"
@@ -84,7 +85,8 @@ export default function Navbar({ isDark, toggleTheme, activeTab, setActiveTab })
         <div ref={tabsRef} className="flex overflow-x-auto gap-0 px-8 scrollbar-hide"
           style={{ scrollbarWidth:'none', msOverflowStyle:'none' }}>
           {ALL_TABS.map(tab => (
-            <button key={tab.id} onClick={() => { setActiveTab(tab.id); setMenuOpen(false) }}
+            <Link key={tab.id} to={tab.id} onNavigate={setActiveTab} onClick={() => setMenuOpen(false)}
+              aria-current={activeTab === tab.id ? 'page' : undefined}
               className="flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold whitespace-nowrap border-b-2 transition-all flex-shrink-0"
               style={{
                 borderBottomColor: activeTab === tab.id ? '#f97316' : 'transparent',
@@ -94,7 +96,7 @@ export default function Navbar({ isDark, toggleTheme, activeTab, setActiveTab })
               <span>{tab.icon}</span>
               <span className="hidden sm:inline">{tab.label}</span>
               <span className="sm:hidden">{tab.short}</span>
-            </button>
+            </Link>
           ))}
         </div>
 
@@ -111,7 +113,8 @@ export default function Navbar({ isDark, toggleTheme, activeTab, setActiveTab })
         <div className="md:hidden grid grid-cols-3 gap-2 p-3"
           style={{ background: isDark?'#07090f':'#f8fafc', borderBottom: isDark?'1px solid rgba(255,255,255,0.07)':'1px solid #e2e8f0' }}>
           {ALL_TABS.map(tab => (
-            <button key={tab.id} onClick={() => { setActiveTab(tab.id); setMenuOpen(false) }}
+            <Link key={tab.id} to={tab.id} onNavigate={setActiveTab} onClick={() => setMenuOpen(false)}
+              aria-current={activeTab === tab.id ? 'page' : undefined}
               className="flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl text-xs font-semibold transition-all"
               style={{
                 background: activeTab===tab.id ? 'rgba(249,115,22,0.12)' : isDark?'rgba(255,255,255,0.04)':'white',
@@ -120,7 +123,7 @@ export default function Navbar({ isDark, toggleTheme, activeTab, setActiveTab })
               }}>
               <span className="text-xl">{tab.icon}</span>
               <span>{tab.short}</span>
-            </button>
+            </Link>
           ))}
         </div>
       )}

@@ -5,10 +5,8 @@ import AdBanner from './AdBanner.jsx'
 const PNR_SITES = [
   { name:'Indian Railways Official', url:'https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html', icon:'🚂', tag:'Official' },
   { name:'IRCTC',                    url:'https://www.irctc.co.in/nget/train-search',                  icon:'🎫', tag:'Official' },
-  { name:'Rail Yatri',               url:'https://www.railyatri.in/pnr-status',                       icon:'📱', tag:'Popular' },
-  { name:'Where is My Train',        url:'https://enquiry.indianrail.gov.in/',                        icon:'📍', tag:'Live' },
-  { name:'Ixigo Trains',             url:'https://www.ixigo.com/pnr-status/pnr-enquiry',             icon:'🔍', tag:'Popular' },
-  { name:'MakeMyTrip',               url:'https://www.makemytrip.com/railways/pnrcheck.html',        icon:'✈️', tag:'Popular' },
+  { name:'NTES – Train Running Status', url:'https://enquiry.indianrail.gov.in/mntes/',           icon:'📍', tag:'Official' },
+  { name:'Rail Madad (Complaints)',  url:'https://railmadad.indianrailways.gov.in/',                icon:'🛟', tag:'Official' },
 ]
 
 const STATUS_CODES = [
@@ -19,7 +17,7 @@ const STATUS_CODES = [
   { code:'GNWL', desc:'General Waiting List', color:'#f97316' },
   { code:'CAN',  desc:'Cancelled',           color:'#ef4444' },
   { code:'REGRET', desc:'No Berth Available', color:'#ef4444' },
-  { code:'AVAILABLE', desc:'Seat Available',  color:'#16a34a' },
+  { code:'TQWL', desc:'Tatkal Waiting List',  color:'#f97316' },
 ]
 
 export default function TrainPNR({ isDark }) {
@@ -41,9 +39,9 @@ export default function TrainPNR({ isDark }) {
           style={{ background:'rgba(59,130,246,0.1)', border:'1px solid rgba(59,130,246,0.25)', color:'#3b82f6' }}>
           🚂 Train PNR Status
         </div>
-        <h2 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
+        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
           Check <span style={{ background:'linear-gradient(135deg,#3b82f6,#6366f1)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>Train PNR</span> Status
-        </h2>
+        </h1>
         <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Enter your 10-digit PNR and check status on official railways portal</p>
       </div>
 

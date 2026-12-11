@@ -71,9 +71,9 @@ export default function UPIChecker({ isDark }) {
           style={{ background:'rgba(16,185,129,0.1)', border:'1px solid rgba(16,185,129,0.25)', color:'#10b981' }}>
           💳 UPI ID Checker
         </div>
-        <h2 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
+        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
           Verify Your <span style={{ background:'linear-gradient(135deg,#10b981,#06b6d4)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>UPI ID</span>
-        </h2>
+        </h1>
         <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Validate format and identify bank/app from UPI handle</p>
       </div>
 

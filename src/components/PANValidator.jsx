@@ -42,9 +42,9 @@ export default function PANValidator({ isDark }) {
           style={{ background:'rgba(99,102,241,0.1)', border:'1px solid rgba(99,102,241,0.25)', color:'#6366f1' }}>
           🪪 PAN Card Validator
         </div>
-        <h2 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
+        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
           Validate Your <span style={{ background:'linear-gradient(135deg,#6366f1,#a855f7)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>PAN Card</span>
-        </h2>
+        </h1>
         <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Check PAN format, entity type and structure breakdown</p>
       </div>
 

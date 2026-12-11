@@ -3,22 +3,22 @@ import AdBanner from './AdBanner.jsx'
 
 const SERVICES = [
   { name:'Voter Registration (Form 6)',   url:'https://voters.eci.gov.in/signup/register', desc:'Register as a new voter',                icon:'📝', color:'#6366f1' },
-  { name:'Search Your Name in Voter List',url:'https://electoralsearch.in/',              desc:'Find your name on electoral roll',        icon:'🔍', color:'#3b82f6' },
+  { name:'Search Your Name in Voter List',url:'https://electoralsearch.eci.gov.in/',      desc:'Find your name on electoral roll',        icon:'🔍', color:'#3b82f6' },
   { name:'Voter ID Download (e-EPIC)',    url:'https://voters.eci.gov.in/',               desc:'Download digital voter card (PDF)',        icon:'⬇️', color:'#16a34a' },
   { name:'Correct Voter Details (Form 8)',url:'https://voters.eci.gov.in/',               desc:'Update address, name, photo etc.',        icon:'✏️', color:'#f97316' },
-  { name:'Know Your Polling Booth',       url:'https://electoralsearch.in/',              desc:'Find your booth & BLO details',          icon:'🏫', color:'#8b5cf6' },
+  { name:'Know Your Polling Booth',       url:'https://electoralsearch.eci.gov.in/',      desc:'Find your booth & BLO details',          icon:'🏫', color:'#8b5cf6' },
   { name:'Apply for Overseas Voter',      url:'https://voters.eci.gov.in/',               desc:'Form 6A for NRI voters',                 icon:'✈️', color:'#06b6d4' },
   { name:'Track Application Status',      url:'https://voters.eci.gov.in/',               desc:'Track Form 6/7/8 application status',    icon:'📊', color:'#ec4899' },
   { name:'ECI Official Website',          url:'https://www.eci.gov.in/',                  desc:'Election Commission of India',            icon:'🏛️', color:'#eab308' },
-  { name:'CEO UP (Uttar Pradesh)',         url:'https://ceouttarpradesh.nic.in/',          desc:'Chief Electoral Officer, UP',             icon:'🗺️', color:'#f97316' },
+  { name:'CEO Uttar Pradesh',             url:'https://ceouttarpradesh.nic.in/',          desc:'Chief Electoral Officer, UP',             icon:'🗺️', color:'#f97316' },
   { name:'Voter Helpline 1950',           url:'tel:1950',                                 desc:'Call for voter-related queries',         icon:'📞', color:'#16a34a' },
 ]
 
 const EPIC_INFO = [
-  { q:'Who can register?', a:'Any Indian citizen aged 18+ as on January 1 of the current year.' },
-  { q:'Documents needed?',  a:'Age proof (DOB certificate/PAN/passport) and address proof (electricity bill/Aadhar/ration card).' },
-  { q:'What is e-EPIC?',    a:'Electronic Voter ID Card — a PDF version downloadable from voterportal.eci.gov.in using mobile number or EPIC number.' },
-  { q:'How long to register?', a:'Application is processed within 30 days. You get an SMS confirmation on your registered mobile.' },
+  { q:'Who can register?', a:'Any Indian citizen who is 18 on a qualifying date — 1 January, 1 April, 1 July or 1 October.' },
+  { q:'Documents needed?',  a:'A recent photo, proof of age (such as a birth certificate, Class 10 marksheet or passport) and proof of address (such as a utility bill, bank passbook or passport). See the form for the full list.' },
+  { q:'What is e-EPIC?',    a:'Electronic Voter ID Card — a PDF version downloadable from voters.eci.gov.in using mobile number or EPIC number.' },
+  { q:'How long to register?', a:'Processing time varies. You can track your application with its reference number on voters.eci.gov.in.' },
 ]
 
 export default function VoterID({ isDark }) {
@@ -30,9 +30,9 @@ export default function VoterID({ isDark }) {
           style={{ background:'rgba(99,102,241,0.1)', border:'1px solid rgba(99,102,241,0.25)', color:'#6366f1' }}>
           🗳️ Voter ID Services
         </div>
-        <h2 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
+        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
           <span style={{ background:'linear-gradient(135deg,#6366f1,#8b5cf6)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>Voter ID</span> & Electoral Services
-        </h2>
+        </h1>
         <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Register, download e-EPIC, check name in voter list and more</p>
       </div>
 

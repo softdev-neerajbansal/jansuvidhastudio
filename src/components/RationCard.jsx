@@ -3,9 +3,9 @@ import AdBanner from './AdBanner.jsx'
 
 const CARD_TYPES = [
   { type:'AAY', name:'Antyodaya Anna Yojana', color:'#ef4444', desc:'Poorest of the poor — 35 kg food grain per month', grain:'35 kg/month' },
-  { type:'PHH', name:'Priority Household',    color:'#f97316', desc:'BPL families — 5 kg per person per month',         grain:'5 kg/person' },
-  { type:'APL', name:'Above Poverty Line',    color:'#3b82f6', desc:'APL families — subsidised rates',                  grain:'Subsidised' },
-  { type:'BPL', name:'Below Poverty Line',    color:'#8b5cf6', desc:'BPL families — reduced rates on food grains',      grain:'Reduced rates' },
+  { type:'PHH', name:'Priority Household',    color:'#f97316', desc:'Priority households under NFSA — 5 kg per person per month', grain:'5 kg/person' },
+  { type:'APL', name:'Above Poverty Line',    color:'#3b82f6', desc:'Older/state category — benefits set by each state', grain:'Varies by state' },
+  { type:'BPL', name:'Below Poverty Line',    color:'#8b5cf6', desc:'Older/state category — many states now use AAY/PHH', grain:'Varies by state' },
 ]
 
 const STATE_PORTALS = [
@@ -36,9 +36,9 @@ export default function RationCard({ isDark }) {
           style={{ background:'rgba(249,115,22,0.1)', border:'1px solid rgba(249,115,22,0.25)', color:'#f97316' }}>
           🍱 Ration Card Info
         </div>
-        <h2 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
+        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
           <span className="grad-text-saffron">Ration Card</span> Information
-        </h2>
+        </h1>
         <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Types of ration cards, state portals and how to apply or check status</p>
       </div>
 

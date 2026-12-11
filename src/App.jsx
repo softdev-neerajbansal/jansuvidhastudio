@@ -13,7 +13,10 @@ import AadharServices        from './components/AadharServices.jsx'
 import AdBanner              from './components/AdBanner.jsx'
 import Footer                from './components/Footer.jsx'
 import ChatBot                from './components/ChatBot.jsx'
-import { Search, ChevronRight } from 'lucide-react'
+import Link                   from './components/Link.jsx'
+import { PageGuide, InfoPage, NotFound } from './components/PageGuide.jsx'
+import { SITE_URL, TOOL_ROUTES, routeById, pathForId, idForPath } from './routes.js'
+import { ChevronRight } from 'lucide-react'
 
 /* ── Home page ─────────────────────────────────────────────── */
 function HomePage({ isDark, setActiveTab }) {
@@ -38,13 +41,13 @@ function HomePage({ isDark, setActiveTab }) {
         </div>
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold mb-5"
           style={{ background:'rgba(249,115,22,0.1)', border:'1px solid rgba(249,115,22,0.2)', color:'#f97316' }}>
-          🇮🇳 India's Complete Info Hub — 10+ Free Services
+          🇮🇳 Free Tools & Official Links — 10 Services
         </div>
         <h1 className={`text-4xl lg:text-5xl font-black mb-4 leading-tight ${isDark?'text-white':'text-slate-900'}`}>
           All Indian Services<br /><span className="grad-text">One Place, Free!</span>
         </h1>
         <p className={`text-lg max-w-2xl mx-auto ${isDark?'text-slate-400':'text-slate-500'}`}>
-          IFSC codes, PIN codes, PAN validation, UPI checker, Train PNR, Govt Jobs, Voter ID, Aadhar and more.
+          IFSC codes, PIN codes, PAN validation, UPI checker, Train PNR, Govt Jobs, Voter ID, Aadhaar and more.
         </p>
       </section>
 
@@ -57,7 +60,7 @@ function HomePage({ isDark, setActiveTab }) {
           {tools.map(tab => {
             const color = COLORS[tab.id] || '#f97316'
             return (
-              <button key={tab.id} onClick={() => setActiveTab(tab.id)}
+              <Link key={tab.id} to={tab.id} onNavigate={setActiveTab}
                 className="card p-5 flex flex-col items-center gap-3 text-center hover:scale-[1.04] transition-all group cursor-pointer">
                 <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl"
                   style={{ background:`${color}15`, border:`1.5px solid ${color}30` }}>
@@ -67,7 +70,7 @@ function HomePage({ isDark, setActiveTab }) {
                   <div className={`font-bold text-sm leading-tight ${isDark?'text-white':'text-slate-900'}`}>{tab.label}</div>
                 </div>
                 <ChevronRight size={14} style={{ color }} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-              </button>
+              </Link>
             )
           })}
         </div>
@@ -80,7 +83,7 @@ function HomePage({ isDark, setActiveTab }) {
         {[
           { val:'10+', lbl:'Free Services',     icon:'⚡', c:'#f97316' },
           { val:'1L+', lbl:'IFSC Codes',        icon:'🏦', c:'#16a34a' },
-          { val:'1.5L+',lbl:'PIN Codes',        icon:'📮', c:'#3b82f6' },
+          { val:'1.5L+',lbl:'Post Offices',     icon:'📮', c:'#3b82f6' },
           { val:'100%',lbl:'Free Forever',      icon:'✅', c:'#8b5cf6' },
         ].map(({ val, lbl, icon, c }) => (
           <div key={lbl} className="card p-5 text-center">
@@ -89,6 +92,24 @@ function HomePage({ isDark, setActiveTab }) {
             <div className={`text-xs mt-1 ${isDark?'text-slate-400':'text-slate-500'}`}>{lbl}</div>
           </div>
         ))}
+      </section>
+
+      {/* What each tool does — real text + crawlable links */}
+      <section className="card p-6 flex flex-col gap-4">
+        <h2 className={`text-xl font-black ${isDark?'text-white':'text-slate-900'}`}>What you can do here</h2>
+        <p className={`text-sm leading-relaxed ${isDark?'text-slate-300':'text-slate-600'}`}>
+          JanSuvidhaStudio is a free, independent website, not a government portal. Some tools work right here,
+          like the IFSC, PIN code, PAN and UPI checks. For services only a government body can provide, we explain
+          the process in plain language and link you to the official website.
+        </p>
+        <div className="grid md:grid-cols-2 gap-4">
+          {TOOL_ROUTES.map(r => (
+            <div key={r.id}>
+              <Link to={r.id} onNavigate={setActiveTab} className="font-bold text-sm text-orange-500 hover:underline">{r.name}</Link>
+              <p className={`text-sm mt-1 ${isDark?'text-slate-400':'text-slate-500'}`}>{r.desc}</p>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   )
@@ -109,37 +130,39 @@ const PAGES = {
   aadhar:  (p) => <AadharServices {...p} />,
 }
 
-/* ── Per-page SEO metadata ─────────────────────────────────── */
-const PAGE_SEO = {
-  home:    { title: "JanSuvidhaStudio | India's Free Info & Services Hub",       desc: "India's #1 free services hub – IFSC codes, PIN codes, PAN validation, UPI checker, Train PNR, Govt Jobs, Sarkari Results, Voter ID, Aadhar and more." },
-  ifsc:    { title: "IFSC Code Finder | JanSuvidhaStudio",                       desc: "Find the IFSC code for any bank branch in India instantly. Search by bank name, branch, city or IFSC code – free and accurate." },
-  pin:     { title: "PIN Code & Post Office Finder | JanSuvidhaStudio",          desc: "Look up PIN codes and post office details across India. Search by area, district or PIN code – free, fast and accurate." },
-  pan:     { title: "PAN Card Validator | JanSuvidhaStudio",                     desc: "Validate any PAN card number online for free. Instantly check PAN format, category, and owner type without registration." },
-  upi:     { title: "UPI ID Checker | JanSuvidhaStudio",                        desc: "Verify any UPI Virtual Payment Address (VPA) for free. Check if a UPI ID is valid before making a payment." },
-  pnr:     { title: "Train PNR Status Checker | JanSuvidhaStudio",               desc: "Check your Indian Railways PNR status in real time. Get confirmed seat, coach, berth, and journey details instantly." },
-  jobs:    { title: "Latest Government Jobs India | JanSuvidhaStudio",           desc: "Browse the latest sarkari naukri, central and state government job notifications, recruitment alerts and application deadlines." },
-  sarkari: { title: "Sarkari Result – Exam Results & Admit Cards | JanSuvidhaStudio", desc: "Check Sarkari Results, government exam results, admit cards, answer keys and merit lists for all Indian competitive exams." },
-  ration:  { title: "Ration Card Status Check | JanSuvidhaStudio",               desc: "Check your ration card status, beneficiary details, and PDS allocation online. Supports APL, BPL, and AAY card categories." },
-  voter:   { title: "Voter ID Card Search | JanSuvidhaStudio",                   desc: "Search and verify voter ID card details across India. Check voter registration status, polling booth, and EPIC details free." },
-  aadhar:  { title: "Aadhar Card Services | JanSuvidhaStudio",                   desc: "Access Aadhar card services online – download e-Aadhaar, check update status, verify Aadhar number, and more for free." },
+/* ── Per-page <head> tags (titles/descriptions live in routes.js) ── */
+function applyPageSEO(tabId) {
+  const r   = routeById(tabId)
+  const url = r.path ? SITE_URL + r.path : null
+  document.title = r.title
+  const set = (sel, val) => { const el = document.querySelector(sel); if (el) el.setAttribute('content', val) }
+  set('meta[name="description"]',          r.desc)
+  set('meta[property="og:title"]',         r.title)
+  set('meta[property="og:description"]',   r.desc)
+  set('meta[name="twitter:title"]',        r.title)
+  set('meta[name="twitter:description"]',  r.desc)
+  set('meta[name="robots"]', url ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow')
+  if (url) {
+    set('meta[property="og:url"]', url)
+    const canon = document.querySelector('link[rel="canonical"]')
+    if (canon) canon.setAttribute('href', url)
+  }
 }
 
-function applyPageSEO(tabId) {
-  const seo = PAGE_SEO[tabId] || PAGE_SEO.home
-  document.title = seo.title
-  const set = (sel, val) => { const el = document.querySelector(sel); if (el) el.setAttribute('content', val) }
-  set('meta[name="description"]',          seo.desc)
-  set('meta[name="title"]',                seo.title)
-  set('meta[property="og:title"]',         seo.title)
-  set('meta[property="og:description"]',   seo.desc)
-  set('meta[name="twitter:title"]',        seo.title)
-  set('meta[name="twitter:description"]',  seo.desc)
+/* Old links used /#ifsc style hashes — map them to the new page */
+function initialTab() {
+  const hash = window.location.hash.replace('#', '')
+  if (window.location.pathname === '/' && hash && routeById(hash).path) {
+    window.history.replaceState(null, '', pathForId(hash))
+    return hash
+  }
+  return idForPath(window.location.pathname)
 }
 
 /* ── App ───────────────────────────────────────────────────── */
 export default function App() {
   const [isDark, setIsDark]       = useState(() => localStorage.getItem('js-theme') === 'dark')
-  const [activeTab, setActiveTab] = useState('home')
+  const [activeTab, setActiveTab] = useState(initialTab)
 
   const toggleTheme = () => setIsDark(d => {
     const next = !d
@@ -150,11 +173,26 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark)
+    const onPop = () => setActiveTab(idForPath(window.location.pathname))
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
   }, [])
 
   useEffect(() => { applyPageSEO(activeTab) }, [activeTab])
 
-  const navigate = (tab) => { setActiveTab(tab); window.scrollTo(0,0) }
+  const navigate = (tab) => {
+    const path = pathForId(tab)
+    if (window.location.pathname !== path) window.history.pushState(null, '', path)
+    setActiveTab(tab)
+    window.scrollTo(0, 0)
+  }
+
+  const route = routeById(activeTab)
+  const props = { isDark, setActiveTab: navigate }
+  let page
+  if (PAGES[activeTab])        page = PAGES[activeTab](props)
+  else if (route.kind === 'info') page = <InfoPage id={activeTab} isDark={isDark} />
+  else                         page = <NotFound isDark={isDark} onNavigate={navigate} />
 
   return (
     <div className={isDark ? 'dark' : ''}>
@@ -162,11 +200,12 @@ export default function App() {
         <Navbar isDark={isDark} toggleTheme={toggleTheme} activeTab={activeTab} setActiveTab={navigate} />
 
         {/* Offset for 2-row sticky header */}
-        <main className="max-w-6xl mx-auto px-4 pb-12" style={{ paddingTop: '110px' }}>
-          {(PAGES[activeTab] || PAGES.home)({ isDark, setActiveTab: navigate })}
+        <main className="max-w-6xl mx-auto px-4 pb-12 flex flex-col gap-6" style={{ paddingTop: '110px' }}>
+          {page}
+          {route.kind === 'tool' && <PageGuide id={activeTab} isDark={isDark} />}
         </main>
 
-        <Footer isDark={isDark} />
+        <Footer isDark={isDark} onNavigate={navigate} />
         <ChatBot isDark={isDark} />
       </div>
     </div>

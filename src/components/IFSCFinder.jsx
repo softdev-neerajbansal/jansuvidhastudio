@@ -379,9 +379,9 @@ export default function IFSCFinder({ isDark }) {
           style={{ background:'rgba(249,115,22,0.1)', border:'1px solid rgba(249,115,22,0.2)', color:'#f97316' }}>
           🏦 IFSC Code Finder
         </div>
-        <h2 className={`text-3xl font-black mb-2 ${isDark?'text-white':'text-slate-900'}`}>
+        <h1 className={`text-3xl font-black mb-2 ${isDark?'text-white':'text-slate-900'}`}>
           Find <span className="grad-text-saffron">IFSC Code</span> — Two Ways
-        </h2>
+        </h1>
         <p className={`text-sm ${isDark?'text-slate-400':'text-slate-500'}`}>
           Look up by IFSC code ↔ or search by bank + city/branch name
         </p>

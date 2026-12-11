@@ -147,7 +147,7 @@ export default function ChatBot({ isDark }) {
             {messages.length === 0 && (
               <div className="flex flex-col gap-2">
                 <p className="text-xs" style={{ color: 'var(--text-3)' }}>
-                  Hi! I can help you find IFSC/PIN codes, check PNR status, understand PAN/Aadhar/Voter ID
+                  Hi! I can help you find IFSC/PIN codes, check PNR status, understand PAN/Aadhaar/Voter ID
                   requirements, and more. Try asking:
                 </p>
                 {SUGGESTIONS.map(s => (

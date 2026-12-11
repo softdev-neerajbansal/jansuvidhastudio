@@ -2,11 +2,10 @@ import { ExternalLink } from 'lucide-react'
 import AdBanner from './AdBanner.jsx'
 
 const RESULTS = [
-  { name:'Sarkari Result',        url:'https://www.sarkariresult.com/',         desc:'Admit cards, Results, Syllabus',    icon:'📋', color:'#ef4444', popular:true },
-  { name:'Sarkari Exam',          url:'https://www.sarkariexam.com/',           desc:'Exam notifications & results',      icon:'📝', color:'#f97316', popular:true },
   { name:'Results.gov.in',        url:'https://results.gov.in/',                desc:'Official Govt results portal',      icon:'🏛️', color:'#6366f1', popular:true },
-  { name:'India Results',         url:'https://www.indiaresults.com/',          desc:'Board & university results',        icon:'🎓', color:'#8b5cf6', popular:false },
-  { name:'SSC Results',           url:'https://ssc.nic.in/Portal/ResultDetails',desc:'Staff Selection Commission',        icon:'📊', color:'#16a34a', popular:true },
+  { name:'DigiLocker Results',    url:'https://results.digilocker.gov.in/',     desc:'Board marksheets & results (Govt)', icon:'🎓', color:'#8b5cf6', popular:true },
+  { name:'NTA Exams',             url:'https://nta.ac.in/',                     desc:'NEET, JEE Main, CUET, UGC-NET',     icon:'📝', color:'#f97316', popular:false },
+  { name:'SSC Results',           url:'https://ssc.gov.in/',desc:'Staff Selection Commission',        icon:'📊', color:'#16a34a', popular:true },
   { name:'UPSC Results',          url:'https://upsc.gov.in/examinations/results',desc:'IAS/IPS/IFS & other UPSC exams',  icon:'⭐', color:'#eab308', popular:true },
   { name:'Railway Results (RRB)', url:'https://www.rrbcdg.gov.in/',             desc:'Group D, NTPC, ALP results',       icon:'🚂', color:'#3b82f6', popular:true },
   { name:'IBPS Results',          url:'https://www.ibps.in/results/',           desc:'Bank PO, Clerk, SO results',       icon:'🏦', color:'#06b6d4', popular:false },
@@ -26,12 +25,12 @@ export default function SarkariResult({ isDark }) {
       <div className="text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-4"
           style={{ background:'rgba(239,68,68,0.1)', border:'1px solid rgba(239,68,68,0.25)', color:'#ef4444' }}>
-          📋 Sarkari Result Links
+          📋 Official Result Links
         </div>
-        <h2 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
-          <span style={{ background:'linear-gradient(135deg,#ef4444,#f97316)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>Sarkari Results</span> & Admit Cards
-        </h2>
-        <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Quick access to all government exam results, answer keys and admit cards</p>
+        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
+          <span style={{ background:'linear-gradient(135deg,#ef4444,#f97316)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>Govt Exam Results</span> & Admit Cards
+        </h1>
+        <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Official websites for sarkari exam results, answer keys and admit cards</p>
       </div>
 
       <AdBanner size="leaderboard" />

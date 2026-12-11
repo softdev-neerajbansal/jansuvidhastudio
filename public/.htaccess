@@ -1,5 +1,10 @@
 Options -MultiViews -Indexes
+DirectoryIndex index.html
 RewriteEngine On
+
+# ── Force HTTPS ─────────────────────────────────────────────
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # ── Serve PHP proxy files and static assets as-is ──────────
 RewriteCond %{REQUEST_URI} ^/api/.*\.php [OR]
@@ -15,7 +20,13 @@ RewriteRule ^api/pincode/pincode/([0-9]+)/?$ /api/pincode.php?pin=$1 [L,QSA]
 # ── Rewrite /api/postoffice/postoffice/{NAME} → postoffice.php
 RewriteRule ^api/postoffice/postoffice/(.+)/?$ /api/postoffice.php?name=$1 [L,QSA]
 
-# ── SPA fallback — all other paths → index.html ────────────
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ /index.html [L]
+# ── Pages ───────────────────────────────────────────────────
+# Every page is pre-rendered to its own folder (scripts/prerender.js), e.g.
+# /ifsc-code-finder/index.html. Apache adds the trailing slash itself, which
+# is why canonical URLs and sitemap.xml use the trailing-slash form.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Anything else is a real 404 (noindex page that still shows site navigation)
+ErrorDocument 404 /404.html

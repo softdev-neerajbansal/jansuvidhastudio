@@ -6,7 +6,7 @@ const CATEGORIES = [
     cat:'Central Government', icon:'🏛️', color:'#6366f1',
     jobs:[
       { name:'UPSC (IAS/IPS/IFS)', url:'https://www.upsc.gov.in/', tag:'Top Exams' },
-      { name:'SSC (CGL/CHSL/MTS)', url:'https://ssc.nic.in/', tag:'Staff Selection' },
+      { name:'SSC (CGL/CHSL/MTS)', url:'https://ssc.gov.in/', tag:'Staff Selection' },
       { name:'Railways (RRB/RRC)', url:'https://indianrailways.gov.in/', tag:'Railway Jobs' },
       { name:'IBPS (Bank PO/Clerk)', url:'https://www.ibps.in/', tag:'Banking' },
       { name:'Defence (Army/Navy/Air)', url:'https://joinindianarmy.nic.in/', tag:'Defence' },
@@ -58,14 +58,14 @@ const CATEGORIES = [
     ]
   },
   {
-    cat:'Job Portals', icon:'🔍', color:'#06b6d4',
+    cat:'Official Job Portals', icon:'🔍', color:'#06b6d4',
     jobs:[
-      { name:'Sarkari Result',    url:'https://www.sarkariresult.com/', tag:'All Jobs' },
-      { name:'Naukri.com (Govt)', url:'https://www.naukri.com/government-jobs', tag:'Portal' },
-      { name:'Employment News',   url:'https://www.employmentnews.gov.in/', tag:'Official' },
-      { name:'National Career',   url:'https://www.ncs.gov.in/', tag:'NCS Portal' },
-      { name:'Rojgar Samachar',   url:'https://www.rojgarsamachar.com/', tag:'Portal' },
-      { name:'Fresherslive Govt', url:'https://www.fresherslive.com/govt-jobs', tag:'Portal' },
+      { name:'Employment News',   url:'https://www.employmentnews.gov.in/', tag:'Govt of India' },
+      { name:'National Career Service', url:'https://www.ncs.gov.in/', tag:'NCS Portal' },
+      { name:'UPSC Online Apply', url:'https://upsconline.nic.in/', tag:'UPSC' },
+      { name:'SSC Online Apply',  url:'https://ssc.gov.in/', tag:'SSC' },
+      { name:'RRB Apply Portal',  url:'https://www.rrbapply.gov.in/', tag:'Railways' },
+      { name:'Rozgar Mela',       url:'https://rozgarmela.dopt.gov.in/', tag:'DoPT' },
     ]
   },
 ]
@@ -79,9 +79,9 @@ export default function GovtJobs({ isDark }) {
           style={{ background:'rgba(99,102,241,0.1)', border:'1px solid rgba(99,102,241,0.25)', color:'#6366f1' }}>
           💼 Government Jobs Alerts
         </div>
-        <h2 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
+        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
           Latest <span style={{ background:'linear-gradient(135deg,#6366f1,#ec4899)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>Govt Job</span> Alerts
-        </h2>
+        </h1>
         <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Direct links to official recruitment portals — Central & State Government</p>
       </div>
 

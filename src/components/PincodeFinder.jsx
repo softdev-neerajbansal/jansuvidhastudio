@@ -64,9 +64,9 @@ export default function PincodeFinder({ isDark }) {
           style={{ background: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.25)', color: '#16a34a' }}>
           📮 PIN Code Finder
         </div>
-        <h2 className={`text-3xl font-black mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+        <h1 className={`text-3xl font-black mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
           Find <span style={{ background:'linear-gradient(135deg,#16a34a,#15803d)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>PIN Code</span> Details
-        </h2>
+        </h1>
         <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
           Search post offices by PIN code or city name — get delivery status & location details
         </p>

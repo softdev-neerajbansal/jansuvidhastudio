@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Copy, Check, ExternalLink, ShieldAlert, ChevronDown, ArrowRight, Search } from 'lucide-react'
+import { Copy, Check, ExternalLink, ShieldAlert, ChevronDown, ArrowRight, Search, Sparkles } from 'lucide-react'
 import { routeById } from '../routes.js'
 import { TOOL_META, ToolIcon, toolColorVars } from '../toolMeta.jsx'
 import Link from './Link.jsx'
@@ -189,6 +189,26 @@ export function Directory({ items, title = 'Official websites', searchable = ite
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {shown.map(i => <DirectoryCard key={i.name + i.url} item={i} />)}
       </div>
+    </section>
+  )
+}
+
+/* ── AI assistant highlight card ─────────────────────────── */
+export const openAssistant = () => window.dispatchEvent(new Event('open-chat'))
+
+export function AssistantPromo({ topic }) {
+  return (
+    <section className="assist-card" aria-labelledby="assist-h">
+      <span className="assist-icon" aria-hidden="true"><Sparkles size={26} /></span>
+      <div className="flex-1 min-w-0">
+        <h2 id="assist-h" className="font-bold text-lg">Still confused? Ask our AI assistant</h2>
+        <p className="text-sm mt-1" style={{ opacity: 0.92 }}>
+          Ask anything about {topic || 'these services'} in English or Hindi. Free, instant answers.
+        </p>
+      </div>
+      <button type="button" className="assist-btn" onClick={openAssistant}>
+        <Sparkles size={18} /> Ask AI now
+      </button>
     </section>
   )
 }

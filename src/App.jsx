@@ -15,8 +15,8 @@ import Footer                 from './components/Footer.jsx'
 import ChatBot                from './components/ChatBot.jsx'
 import ToolSearch             from './components/ToolSearch.jsx'
 import { PageGuide, InfoPage, NotFound } from './components/PageGuide.jsx'
-import { HowToSteps, OfficialLinkBox, SafetyTips, RelatedTools, FaqAccordion, ToolCard } from './components/ui.jsx'
-import { Gift, UserX, EyeOff, BadgeCheck } from 'lucide-react'
+import { HowToSteps, OfficialLinkBox, SafetyTips, RelatedTools, FaqAccordion, ToolCard, AssistantPromo, openAssistant } from './components/ui.jsx'
+import { Gift, UserX, EyeOff, BadgeCheck, Sparkles } from 'lucide-react'
 import { TOOL_GROUPS } from './toolMeta.jsx'
 import { GUIDES } from './content/guides.js'
 import { TOOL_EXTRAS, HOME_FAQS } from './content/toolExtras.js'
@@ -35,6 +35,9 @@ function HomePage({ setActiveTab }) {
         <div className="max-w-xl mx-auto w-full">
           <ToolSearch big onNavigate={setActiveTab} placeholder="What do you need? e.g. IFSC, aadhar, pin code" />
         </div>
+        <button type="button" className="hero-ai" onClick={openAssistant}>
+          <Sparkles size={18} /> Or ask our AI assistant
+        </button>
       </section>
 
       {TOOL_GROUPS.map(g => (
@@ -164,11 +167,12 @@ export default function App() {
       <a href="#main" className="skip-link">Skip to content</a>
       <Navbar isDark={isDark} toggleTheme={toggleTheme} activeTab={activeTab} setActiveTab={navigate} />
 
-      <main id="main" className="max-w-6xl w-full mx-auto px-4 pt-5 pb-12 flex flex-col gap-6">
+      <main id="main" key={activeTab} className="page-anim max-w-6xl w-full mx-auto px-4 pt-5 pb-12 flex flex-col gap-6">
         {page}
         {route.kind === 'tool' && extras && (
           <>
             <HowToSteps steps={extras.howTo} />
+            <AssistantPromo topic={route.name} />
             <PageGuide id={activeTab} />
             <OfficialLinkBox official={extras.official} />
             <SafetyTips tips={extras.safety} />

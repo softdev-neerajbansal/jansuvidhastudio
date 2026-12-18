@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { MessageCircle, X, Send, Trash2, Loader2 } from 'lucide-react'
+import { Sparkles, X, Send, Trash2 } from 'lucide-react'
 import { CHAT_API } from '../config.js'
 
 const STORAGE_KEY = 'jss-chat-messages'
@@ -22,6 +22,22 @@ function loadHistory() {
 
 export default function ChatBot({ isDark }) {
   const [open, setOpen]         = useState(false)
+  const [greet, setGreet] = useState(false)
+
+  /* Other parts of the site can open the assistant: window.dispatchEvent(new Event('open-chat')) */
+  useEffect(() => {
+    const openChat = () => { setGreet(false); setOpen(true) }
+    window.addEventListener('open-chat', openChat)
+    return () => window.removeEventListener('open-chat', openChat)
+  }, [])
+
+  /* Friendly greeting bubble once per session */
+  useEffect(() => {
+    if (sessionStorage.getItem('jss-greeted')) return
+    const show = setTimeout(() => { setGreet(true); sessionStorage.setItem('jss-greeted', '1') }, 3500)
+    const hide = setTimeout(() => setGreet(false), 14000)
+    return () => { clearTimeout(show); clearTimeout(hide) }
+  }, [])
   const [messages, setMessages] = useState(loadHistory)
   const [input, setInput]       = useState('')
   const [loading, setLoading]   = useState(false)
@@ -93,20 +109,31 @@ export default function ChatBot({ isDark }) {
 
   return (
     <>
-      {/* Floating toggle button */}
+      {/* Greeting bubble */}
+      {greet && !open && (
+        <div className="chat-greet" role="status">
+          <button className="chat-greet-x" onClick={() => setGreet(false)} aria-label="Dismiss"><X size={14} /></button>
+          <p className="font-bold text-sm">Namaste 👋</p>
+          <p className="text-sm">Koi sawaal? IFSC, PIN, Aadhaar, PNR… mujhse poochho!</p>
+          <button className="chat-greet-cta" onClick={() => { setGreet(false); setOpen(true) }}>Ask now</button>
+        </div>
+      )}
+
+      {/* Floating launcher */}
       <button
-        onClick={() => setOpen(o => !o)}
-        aria-label={open ? 'Close chat' : 'Open chat assistant'}
-        className="fixed bottom-[76px] md:bottom-5 right-4 md:right-5 z-[60] w-14 h-14 rounded-full flex items-center justify-center text-white transition-transform hover:scale-105"
-        style={{ background: 'var(--primary)', boxShadow: 'var(--shadow-lg)' }}
+        onClick={() => { setGreet(false); setOpen(o => !o) }}
+        aria-label={open ? 'Close chat' : 'Open AI assistant'}
+        className={`chat-launcher ${open ? 'is-open' : ''}`}
       >
-        {open ? <X size={24} /> : <MessageCircle size={24} />}
+        {!open && <><span className="chat-ring" /><span className="chat-ring chat-ring-2" /></>}
+        {open ? <X size={24} /> : <Sparkles size={22} className="chat-spark" />}
+        {!open && <span className="chat-label">Ask AI</span>}
       </button>
 
       {/* Chat panel */}
       {open && (
         <div
-          className="fixed z-[60] flex flex-col overflow-hidden"
+          className="chat-panel fixed z-[60] flex flex-col overflow-hidden"
           style={{
             bottom: 'var(--chat-panel-bottom)', right: '1rem',
             width: 'min(22rem, calc(100vw - 2rem))',
@@ -118,26 +145,22 @@ export default function ChatBot({ isDark }) {
           }}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 flex-shrink-0"
-            style={{ borderBottom: '1px solid var(--border)' }}>
+          <div className="chat-head flex items-center justify-between px-4 py-3 flex-shrink-0">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-black text-xs"
-                style={{ background: 'var(--primary)' }}>JS</div>
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.2)' }}><Sparkles size={18} /></div>
               <div className="leading-tight">
-                <div className="font-bold text-sm" style={{ color: 'var(--text-1)' }}>JanSuvidha Assistant</div>
-                <div className="text-[10px]" style={{ color: 'var(--text-3)' }}>Ask about any of our services</div>
+                <div className="font-bold text-sm">JanSuvidha AI Assistant</div>
+                <div className="text-xs flex items-center gap-1.5" style={{ opacity: 0.9 }}><span className="chat-online" /> Online · Ask in English or Hindi</div>
               </div>
             </div>
             <div className="flex items-center gap-1">
               <button onClick={clearChat} aria-label="Clear conversation"
-                className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
-                style={{ color: 'var(--text-3)' }}>
-                <Trash2 size={15} />
+                className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ color: '#fff' }}>
+                <Trash2 size={16} />
               </button>
               <button onClick={() => setOpen(false)} aria-label="Close chat"
-                className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
-                style={{ color: 'var(--text-3)' }}>
-                <X size={16} />
+                className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ color: '#fff' }}>
+                <X size={18} />
               </button>
             </div>
           </div>
@@ -152,7 +175,7 @@ export default function ChatBot({ isDark }) {
                 </p>
                 {SUGGESTIONS.map(s => (
                   <button key={s} onClick={() => send(s)}
-                    className="text-left text-xs font-medium px-3 py-2 rounded-xl transition-colors"
+                    className="chat-sugg text-left text-sm font-medium px-3 py-2 rounded-xl"
                     style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border)', color: 'var(--text-2)' }}>
                     {s}
                   </button>
@@ -161,10 +184,10 @@ export default function ChatBot({ isDark }) {
             )}
 
             {messages.map((m, i) => (
-              <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div key={i} className={`chat-msg flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className="max-w-[85%] rounded-2xl px-3 py-2 text-sm whitespace-pre-wrap"
                   style={m.role === 'user'
-                    ? { background: 'linear-gradient(135deg,#f97316,#ea580c)', color: '#fff', borderBottomRightRadius: 4 }
+                    ? { background: 'var(--grad-btn)', color: '#fff', borderBottomRightRadius: 4 }
                     : { background: 'var(--bg-subtle)', color: 'var(--text-1)', border: '1px solid var(--border)', borderBottomLeftRadius: 4 }}>
                   {m.content}
                 </div>
@@ -175,8 +198,7 @@ export default function ChatBot({ isDark }) {
               <div className="flex justify-start">
                 <div className="rounded-2xl px-3 py-2 flex items-center gap-2"
                   style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border)', borderBottomLeftRadius: 4 }}>
-                  <Loader2 size={14} className="animate-spin" style={{ color: '#f97316' }} />
-                  <span className="text-xs" style={{ color: 'var(--text-3)' }}>Thinking…</span>
+                  <span className="typing" aria-label="Assistant is typing"><i /><i /><i /></span>
                 </div>
               </div>
             )}
@@ -204,7 +226,7 @@ export default function ChatBot({ isDark }) {
             />
             <button type="submit" disabled={loading || !input.trim()} aria-label="Send message"
               className="w-9 h-9 rounded-xl flex items-center justify-center text-white flex-shrink-0 disabled:opacity-40 transition-opacity"
-              style={{ background: 'linear-gradient(135deg,#f97316,#16a34a)' }}>
+              style={{ background: 'var(--grad-btn)' }}>
               <Send size={16} />
             </button>
           </form>

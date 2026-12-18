@@ -34,10 +34,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23f97316'/><stop offset='100%25' stop-color='%2316a34a'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><text y='.88em' font-size='58' x='12' fill='white' font-weight='bold'>JS</text></svg>" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23f97316'/><stop offset='100%25' stop-color='%2316a34a'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><text y='.88em' font-size='58' x='12' fill='white' font-weight='bold'>JS</text></svg>" />
 
-  <!-- ── Fonts ─────────────────────────────────────── -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Fonts are self-hosted (Inter via @fontsource, bundled by Vite, font-display: swap) -->
+  <meta name="theme-color" content="#1E3A8A" />
 
   <!-- ── Google AdSense ───────────────────────────── -->
   <!-- After AdSense gives you a Publisher ID, uncomment this line with your real ca-pub ID
@@ -48,8 +46,9 @@
   <!-- ── Theme (prevents flash) ───────────────────── -->
   <script>
     (function () {
-      var t = localStorage.getItem('js-theme') || 'light';
-      document.documentElement.classList.toggle('dark', t === 'dark');
+      var t = localStorage.getItem('js-theme');
+      var dark = t ? t === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
     })();
   </script>
 
@@ -78,18 +77,27 @@
     ]
   }
   </script>
-  <script type="module" crossorigin src="/assets/index-feae8ab0.js"></script>
-  <link rel="stylesheet" href="/assets/index-079a5785.css">
+  <script type="module" crossorigin src="/assets/index-3429d0bf.js"></script>
+  <link rel="stylesheet" href="/assets/index-1a57a27b.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jansuvidhastudio.mantrikatech.com/"},{"@type":"ListItem","position":2,"name":"Train PNR Status","item":"https://jansuvidhastudio.mantrikatech.com/train-pnr-status/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I check PNR officially?","acceptedAnswer":{"@type":"Answer","text":"Use the Indian Railways enquiry site (indianrail.gov.in), the IRCTC website or app, or the railway enquiry number 139."}},{"@type":"Question","name":"Why does my status show a number like WL 12/WL 5?","acceptedAnswer":{"@type":"Answer","text":"The first number is your waiting list position at booking. The second is your current position."}}]}</script>
 </head>
 <body>
-  <div id="root"><div style="max-width:72rem;margin:0 auto;padding:110px 1rem 3rem;line-height:1.6"><nav aria-label="Site"><ul><li><a href="/">Home</a></li><li><a href="/ifsc-code-finder/">IFSC Code Finder</a></li><li><a href="/pin-code-finder/">PIN Code Finder</a></li><li><a href="/pan-card-validator/">PAN Card Validator</a></li><li><a href="/upi-id-checker/">UPI ID Checker</a></li><li><a href="/train-pnr-status/">Train PNR Status</a></li><li><a href="/government-jobs/">Government Jobs</a></li><li><a href="/govt-exam-results/">Govt Exam Results</a></li><li><a href="/ration-card/">Ration Card</a></li><li><a href="/voter-id-services/">Voter ID Services</a></li><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer &amp; Copyright</a></li></ul></nav>
+  <div id="root"><div style="max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem;line-height:1.6"><nav aria-label="Site"><ul><li><a href="/">Home</a></li><li><a href="/ifsc-code-finder/">IFSC Code Finder</a></li><li><a href="/pin-code-finder/">PIN Code Finder</a></li><li><a href="/pan-card-validator/">PAN Card Validator</a></li><li><a href="/upi-id-checker/">UPI ID Checker</a></li><li><a href="/train-pnr-status/">Train PNR Status</a></li><li><a href="/government-jobs/">Government Jobs</a></li><li><a href="/govt-exam-results/">Govt Exam Results</a></li><li><a href="/ration-card/">Ration Card</a></li><li><a href="/voter-id-services/">Voter ID Services</a></li><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer &amp; Copyright</a></li></ul></nav>
 <main><h1>Train PNR Status</h1>
 <p>Check Indian Railways PNR status on the official enquiry site and understand what CNF, RAC, WL, GNWL, PQWL and other booking status codes mean.</p>
+<h2>How to use</h2>
+<ol><li>Find the 10-digit PNR at the top of your ticket or booking SMS.</li><li>Type it and tap Check Status. The official Indian Railways page opens.</li><li>Use the status codes table below to understand CNF, RAC, WL and more.</li></ol>
 <h2>Understanding your PNR status</h2>
 <p>A PNR (Passenger Name Record) is the 10-digit number on every Indian Railways ticket. It links to your journey details and the booking status of each passenger. On an e-ticket it appears near the top of the page.</p><p>This page does not fetch PNR data itself. It sends you to the official Indian Railways enquiry website, where the status comes directly from the railway system.</p>
 <h2>Common booking status codes</h2><ul><li>CNF – confirmed; a berth or seat is allotted.</li><li>RAC – Reservation Against Cancellation; you can travel and may share a side berth until one is freed.</li><li>WL / GNWL – general waiting list, which usually has the best chance of confirmation.</li><li>PQWL / RLWL – pooled-quota or remote-location waiting list. These are usually harder to confirm.</li><li>TQWL – Tatkal waiting list.</li><li>CAN – cancelled.</li></ul>
 <h2>When does status become final?</h2><p>Final berth allotment happens when the reservation chart is prepared a few hours before departure. If a waitlisted e-ticket stays fully waitlisted after charting, it is cancelled automatically and the fare is refunded under railway rules.</p>
+<h2>Official portal</h2>
+<p><a href="https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html" rel="noopener">Indian Railways – PNR Enquiry</a> – PNR status comes directly from the Indian Railways reservation system.</p>
+<h2>Stay safe</h2>
+<ul><li>Book tickets only on IRCTC or authorised agents. Avoid “confirmed ticket” offers on social media.</li><li>Railway staff will never ask for your OTP or bank details on a call.</li></ul>
+<h2>Related tools</h2>
+<ul><li><a href="/pin-code-finder/">PIN Code Finder</a></li><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/government-jobs/">Government Jobs</a></li></ul>
 <h2>Frequently asked questions</h2>
 <h3>Where can I check PNR officially?</h3><p>Use the Indian Railways enquiry site (indianrail.gov.in), the IRCTC website or app, or the railway enquiry number 139.</p><h3>Why does my status show a number like WL 12/WL 5?</h3><p>The first number is your waiting list position at booking. The second is your current position.</p>
 <p>Source: Status codes are explained in our own words. For rules and refunds, refer to Indian Railways and IRCTC.</p></main></div></div>

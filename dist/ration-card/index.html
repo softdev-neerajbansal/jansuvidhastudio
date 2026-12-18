@@ -34,10 +34,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23f97316'/><stop offset='100%25' stop-color='%2316a34a'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><text y='.88em' font-size='58' x='12' fill='white' font-weight='bold'>JS</text></svg>" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23f97316'/><stop offset='100%25' stop-color='%2316a34a'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><text y='.88em' font-size='58' x='12' fill='white' font-weight='bold'>JS</text></svg>" />
 
-  <!-- ── Fonts ─────────────────────────────────────── -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Fonts are self-hosted (Inter via @fontsource, bundled by Vite, font-display: swap) -->
+  <meta name="theme-color" content="#1E3A8A" />
 
   <!-- ── Google AdSense ───────────────────────────── -->
   <!-- After AdSense gives you a Publisher ID, uncomment this line with your real ca-pub ID
@@ -48,8 +46,9 @@
   <!-- ── Theme (prevents flash) ───────────────────── -->
   <script>
     (function () {
-      var t = localStorage.getItem('js-theme') || 'light';
-      document.documentElement.classList.toggle('dark', t === 'dark');
+      var t = localStorage.getItem('js-theme');
+      var dark = t ? t === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
     })();
   </script>
 
@@ -78,19 +77,28 @@
     ]
   }
   </script>
-  <script type="module" crossorigin src="/assets/index-feae8ab0.js"></script>
-  <link rel="stylesheet" href="/assets/index-079a5785.css">
+  <script type="module" crossorigin src="/assets/index-3429d0bf.js"></script>
+  <link rel="stylesheet" href="/assets/index-1a57a27b.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jansuvidhastudio.mantrikatech.com/"},{"@type":"ListItem","position":2,"name":"Ration Card","item":"https://jansuvidhastudio.mantrikatech.com/ration-card/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who decides eligibility?","acceptedAnswer":{"@type":"Answer","text":"Each state identifies eligible households using its own criteria within the NFSA framework. Contact your state food department or local supply office for details."}},{"@type":"Question","name":"Is grain under NFSA free?","acceptedAnswer":{"@type":"Answer","text":"The Government of India currently provides NFSA food grains free of cost under the Pradhan Mantri Garib Kalyan Anna Yojana. Check the official nfsa.gov.in portal for the latest position."}}]}</script>
 </head>
 <body>
-  <div id="root"><div style="max-width:72rem;margin:0 auto;padding:110px 1rem 3rem;line-height:1.6"><nav aria-label="Site"><ul><li><a href="/">Home</a></li><li><a href="/ifsc-code-finder/">IFSC Code Finder</a></li><li><a href="/pin-code-finder/">PIN Code Finder</a></li><li><a href="/pan-card-validator/">PAN Card Validator</a></li><li><a href="/upi-id-checker/">UPI ID Checker</a></li><li><a href="/train-pnr-status/">Train PNR Status</a></li><li><a href="/government-jobs/">Government Jobs</a></li><li><a href="/govt-exam-results/">Govt Exam Results</a></li><li><a href="/ration-card/">Ration Card</a></li><li><a href="/voter-id-services/">Voter ID Services</a></li><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer &amp; Copyright</a></li></ul></nav>
+  <div id="root"><div style="max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem;line-height:1.6"><nav aria-label="Site"><ul><li><a href="/">Home</a></li><li><a href="/ifsc-code-finder/">IFSC Code Finder</a></li><li><a href="/pin-code-finder/">PIN Code Finder</a></li><li><a href="/pan-card-validator/">PAN Card Validator</a></li><li><a href="/upi-id-checker/">UPI ID Checker</a></li><li><a href="/train-pnr-status/">Train PNR Status</a></li><li><a href="/government-jobs/">Government Jobs</a></li><li><a href="/govt-exam-results/">Govt Exam Results</a></li><li><a href="/ration-card/">Ration Card</a></li><li><a href="/voter-id-services/">Voter ID Services</a></li><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer &amp; Copyright</a></li></ul></nav>
 <main><h1>Ration Card</h1>
 <p>Learn about AAY and priority household ration cards under the National Food Security Act, One Nation One Ration Card, and find your state food department portal.</p>
+<h2>How to use</h2>
+<ol><li>Read the card types to see which one applies to your family.</li><li>Pick your state from the dropdown and open its food department portal.</li><li>Use the portal to check card details, application status or apply.</li></ol>
 <h2>Ration cards under the National Food Security Act</h2>
 <p>Under the National Food Security Act, 2013 (NFSA), eligible households get food grains through the Public Distribution System (PDS). Ration cards are issued and managed by each state or union territory’s food department, so status checks and applications are done on the state portal.</p>
 <h2>Card categories</h2><ul><li>Antyodaya Anna Yojana (AAY): for the poorest households. Entitled to 35 kg of food grain per household per month.</li><li>Priority Household (PHH): entitled to 5 kg of food grain per person per month.</li><li>States may also issue their own categories (such as APL or state-scheme cards) with different benefits.</li></ul>
 <h2>One Nation One Ration Card</h2><p>NFSA beneficiaries can collect their ration from any fair price shop in the country using biometric (Aadhaar-based) authentication. This is useful for migrant workers and families who have moved.</p>
 <h2>Checking status or applying</h2><ul><li>Open your state’s food department portal from the list on this page.</li><li>Look for options like “Ration card details”, “Application status” or “Apply for new card”.</li><li>Keep your ration card number, application number or Aadhaar-linked mobile number ready.</li></ul>
+<h2>Official portal</h2>
+<p><a href="https://nfsa.gov.in/" rel="noopener">NFSA – National Food Security portal</a> – Central portal for the National Food Security Act and One Nation One Ration Card.</p>
+<h2>Stay safe</h2>
+<ul><li>Applying for a ration card on the official portal is free. Beware of agents who charge extra.</li><li>Do not share your ration card number or Aadhaar OTP with strangers.</li></ul>
+<h2>Related tools</h2>
+<ul><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/voter-id-services/">Voter ID Services</a></li><li><a href="/pin-code-finder/">PIN Code Finder</a></li></ul>
 <h2>Frequently asked questions</h2>
 <h3>Who decides eligibility?</h3><p>Each state identifies eligible households using its own criteria within the NFSA framework. Contact your state food department or local supply office for details.</p><h3>Is grain under NFSA free?</h3><p>The Government of India currently provides NFSA food grains free of cost under the Pradhan Mantri Garib Kalyan Anna Yojana. Check the official nfsa.gov.in portal for the latest position.</p>
 <p>Source: Based on the National Food Security Act, 2013 and information on nfsa.gov.in. Portal links go to official state food departments.</p></main></div></div>

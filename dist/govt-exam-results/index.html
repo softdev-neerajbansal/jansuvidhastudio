@@ -34,10 +34,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23f97316'/><stop offset='100%25' stop-color='%2316a34a'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><text y='.88em' font-size='58' x='12' fill='white' font-weight='bold'>JS</text></svg>" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23f97316'/><stop offset='100%25' stop-color='%2316a34a'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><text y='.88em' font-size='58' x='12' fill='white' font-weight='bold'>JS</text></svg>" />
 
-  <!-- ── Fonts ─────────────────────────────────────── -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Fonts are self-hosted (Inter via @fontsource, bundled by Vite, font-display: swap) -->
+  <meta name="theme-color" content="#1E3A8A" />
 
   <!-- ── Google AdSense ───────────────────────────── -->
   <!-- After AdSense gives you a Publisher ID, uncomment this line with your real ca-pub ID
@@ -48,8 +46,9 @@
   <!-- ── Theme (prevents flash) ───────────────────── -->
   <script>
     (function () {
-      var t = localStorage.getItem('js-theme') || 'light';
-      document.documentElement.classList.toggle('dark', t === 'dark');
+      var t = localStorage.getItem('js-theme');
+      var dark = t ? t === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
     })();
   </script>
 
@@ -78,19 +77,28 @@
     ]
   }
   </script>
-  <script type="module" crossorigin src="/assets/index-feae8ab0.js"></script>
-  <link rel="stylesheet" href="/assets/index-079a5785.css">
+  <script type="module" crossorigin src="/assets/index-3429d0bf.js"></script>
+  <link rel="stylesheet" href="/assets/index-1a57a27b.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jansuvidhastudio.mantrikatech.com/"},{"@type":"ListItem","position":2,"name":"Govt Exam Results","item":"https://jansuvidhastudio.mantrikatech.com/govt-exam-results/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is normalisation?","acceptedAnswer":{"@type":"Answer","text":"When one exam is held in several shifts, some bodies adjust scores so that candidates are not helped or harmed by a shift being easier or harder. The exact method is explained in each exam’s notice."}},{"@type":"Question","name":"Are board exam results (CBSE, state boards) also here?","acceptedAnswer":{"@type":"Answer","text":"Yes. We link the official result websites of CBSE and several state boards. Results are also released on government portals such as DigiLocker."}}]}</script>
 </head>
 <body>
-  <div id="root"><div style="max-width:72rem;margin:0 auto;padding:110px 1rem 3rem;line-height:1.6"><nav aria-label="Site"><ul><li><a href="/">Home</a></li><li><a href="/ifsc-code-finder/">IFSC Code Finder</a></li><li><a href="/pin-code-finder/">PIN Code Finder</a></li><li><a href="/pan-card-validator/">PAN Card Validator</a></li><li><a href="/upi-id-checker/">UPI ID Checker</a></li><li><a href="/train-pnr-status/">Train PNR Status</a></li><li><a href="/government-jobs/">Government Jobs</a></li><li><a href="/govt-exam-results/">Govt Exam Results</a></li><li><a href="/ration-card/">Ration Card</a></li><li><a href="/voter-id-services/">Voter ID Services</a></li><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer &amp; Copyright</a></li></ul></nav>
+  <div id="root"><div style="max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem;line-height:1.6"><nav aria-label="Site"><ul><li><a href="/">Home</a></li><li><a href="/ifsc-code-finder/">IFSC Code Finder</a></li><li><a href="/pin-code-finder/">PIN Code Finder</a></li><li><a href="/pan-card-validator/">PAN Card Validator</a></li><li><a href="/upi-id-checker/">UPI ID Checker</a></li><li><a href="/train-pnr-status/">Train PNR Status</a></li><li><a href="/government-jobs/">Government Jobs</a></li><li><a href="/govt-exam-results/">Govt Exam Results</a></li><li><a href="/ration-card/">Ration Card</a></li><li><a href="/voter-id-services/">Voter ID Services</a></li><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer &amp; Copyright</a></li></ul></nav>
 <main><h1>Govt Exam Results</h1>
 <p>Official websites to check government exam results, admit cards and answer keys for UPSC, SSC, railways, banking, CBSE and state exams, with tips on checking results.</p>
+<h2>How to use</h2>
+<ol><li>Tap a filter chip to find your exam body or board.</li><li>Open the official website and go to its Results or Admit Card section.</li><li>Enter your roll or registration number and date of birth.</li></ol>
 <h2>How to check government exam results</h2>
 <p>Results, admit cards and answer keys for government exams are released by the body that conducted the exam. This page links to those official websites so you can check results at the source.</p>
 <h2>What you will usually need</h2><ul><li>Your registration or roll number, from your application or admit card.</li><li>Your date of birth or password, as set when you registered.</li></ul>
 <h2>Answer keys and objections</h2><p>Many exams first publish a provisional answer key and give candidates a few days to raise objections, often for a small fee per question. The final key and result come after those objections are reviewed.</p>
 <h2>Avoid fake result links</h2><p>Around result dates, fake links and messages spread quickly. Prefer the official website of the exam body. Never pay anyone to “see” or “change” a result.</p>
+<h2>Official portal</h2>
+<p><a href="https://results.gov.in/" rel="noopener">results.gov.in – Official results portal</a> – Government of India portal that links to official exam and board results.</p>
+<h2>Stay safe</h2>
+<ul><li>Never pay anyone to “see” or “change” your result.</li><li>Around result dates, fake links spread quickly. Use only official websites.</li></ul>
+<h2>Related tools</h2>
+<ul><li><a href="/government-jobs/">Government Jobs</a></li><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/voter-id-services/">Voter ID Services</a></li></ul>
 <h2>Frequently asked questions</h2>
 <h3>What is normalisation?</h3><p>When one exam is held in several shifts, some bodies adjust scores so that candidates are not helped or harmed by a shift being easier or harder. The exact method is explained in each exam’s notice.</p><h3>Are board exam results (CBSE, state boards) also here?</h3><p>Yes. We link the official result websites of CBSE and several state boards. Results are also released on government portals such as DigiLocker.</p>
 <p>Source: All links point to official exam-conducting bodies or government portals.</p></main></div></div>

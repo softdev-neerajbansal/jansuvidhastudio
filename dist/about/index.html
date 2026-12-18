@@ -34,10 +34,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23f97316'/><stop offset='100%25' stop-color='%2316a34a'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><text y='.88em' font-size='58' x='12' fill='white' font-weight='bold'>JS</text></svg>" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23f97316'/><stop offset='100%25' stop-color='%2316a34a'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><text y='.88em' font-size='58' x='12' fill='white' font-weight='bold'>JS</text></svg>" />
 
-  <!-- ── Fonts ─────────────────────────────────────── -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Fonts are self-hosted (Inter via @fontsource, bundled by Vite, font-display: swap) -->
+  <meta name="theme-color" content="#1E3A8A" />
 
   <!-- ── Google AdSense ───────────────────────────── -->
   <!-- After AdSense gives you a Publisher ID, uncomment this line with your real ca-pub ID
@@ -48,8 +46,9 @@
   <!-- ── Theme (prevents flash) ───────────────────── -->
   <script>
     (function () {
-      var t = localStorage.getItem('js-theme') || 'light';
-      document.documentElement.classList.toggle('dark', t === 'dark');
+      var t = localStorage.getItem('js-theme');
+      var dark = t ? t === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
     })();
   </script>
 
@@ -78,12 +77,12 @@
     ]
   }
   </script>
-  <script type="module" crossorigin src="/assets/index-feae8ab0.js"></script>
-  <link rel="stylesheet" href="/assets/index-079a5785.css">
+  <script type="module" crossorigin src="/assets/index-3429d0bf.js"></script>
+  <link rel="stylesheet" href="/assets/index-1a57a27b.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jansuvidhastudio.mantrikatech.com/"},{"@type":"ListItem","position":2,"name":"About Us","item":"https://jansuvidhastudio.mantrikatech.com/about/"}]}</script>
 </head>
 <body>
-  <div id="root"><div style="max-width:72rem;margin:0 auto;padding:110px 1rem 3rem;line-height:1.6"><nav aria-label="Site"><ul><li><a href="/">Home</a></li><li><a href="/ifsc-code-finder/">IFSC Code Finder</a></li><li><a href="/pin-code-finder/">PIN Code Finder</a></li><li><a href="/pan-card-validator/">PAN Card Validator</a></li><li><a href="/upi-id-checker/">UPI ID Checker</a></li><li><a href="/train-pnr-status/">Train PNR Status</a></li><li><a href="/government-jobs/">Government Jobs</a></li><li><a href="/govt-exam-results/">Govt Exam Results</a></li><li><a href="/ration-card/">Ration Card</a></li><li><a href="/voter-id-services/">Voter ID Services</a></li><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer &amp; Copyright</a></li></ul></nav>
+  <div id="root"><div style="max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem;line-height:1.6"><nav aria-label="Site"><ul><li><a href="/">Home</a></li><li><a href="/ifsc-code-finder/">IFSC Code Finder</a></li><li><a href="/pin-code-finder/">PIN Code Finder</a></li><li><a href="/pan-card-validator/">PAN Card Validator</a></li><li><a href="/upi-id-checker/">UPI ID Checker</a></li><li><a href="/train-pnr-status/">Train PNR Status</a></li><li><a href="/government-jobs/">Government Jobs</a></li><li><a href="/govt-exam-results/">Govt Exam Results</a></li><li><a href="/ration-card/">Ration Card</a></li><li><a href="/voter-id-services/">Voter ID Services</a></li><li><a href="/aadhaar-services/">Aadhaar Services</a></li><li><a href="/about/">About Us</a></li><li><a href="/contact/">Contact Us</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer &amp; Copyright</a></li></ul></nav>
 <main><h1>About JanSuvidhaStudio</h1>
 
 <p>JanSuvidhaStudio is a free website that brings together small tools and plain-language guides for everyday Indian paperwork. You can find bank IFSC and PIN codes, check the format of a PAN or UPI ID, and reach the official government websites for railway enquiries, jobs, exam results, ration cards, voter ID and Aadhaar.</p>

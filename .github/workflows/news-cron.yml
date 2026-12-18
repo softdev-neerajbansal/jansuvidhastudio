@@ -1,0 +1,22 @@
+name: Job updates (hourly)
+
+# Asks the live site to check official recruitment websites for new notices
+# and send push notifications. The work itself runs on the Hostinger PHP server.
+on:
+  schedule:
+    - cron: '7 * * * *'      # every hour at :07
+  workflow_dispatch: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Trigger news check
+        env:
+          CRON_KEY: ${{ secrets.CRON_KEY }}
+        run: |
+          code=$(curl -sS -m 300 -o out.json -w '%{http_code}' -H "X-Cron-Key: $CRON_KEY" \
+            https://jansuvidhastudio.mantrikatech.com/api/news-cron.php)
+          cat out.json; echo
+          test "$code" = 200

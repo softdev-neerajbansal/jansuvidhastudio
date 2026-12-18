@@ -2,3 +2,7 @@ node_modules
 .DS_Store
 .env
 .env.local
+
+# local data written by the news fetcher
+jss-data/
+public/api/data/

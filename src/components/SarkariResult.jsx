@@ -1,5 +1,6 @@
 import ToolHeader from './ToolHeader.jsx'
 import { Directory } from './ui.jsx'
+import LatestUpdates, { NotifyCard } from './LatestUpdates.jsx'
 
 /* Official result websites only. cat = filter chip */
 const SITES = [
@@ -20,6 +21,8 @@ export default function SarkariResult({ setActiveTab }) {
   return (
     <div className="flex flex-col gap-6">
       <ToolHeader id="sarkari" title="Govt Exam Results & Admit Cards" subtitle="Official websites for sarkari exam results, answer keys and admit cards" onNavigate={setActiveTab} />
+      <NotifyCard />
+      <LatestUpdates mode="results" />
       <Directory items={SITES} title="Official result websites" />
     </div>
   )

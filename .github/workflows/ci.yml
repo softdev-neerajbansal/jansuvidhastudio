@@ -58,16 +58,20 @@ jobs:
       # Written into dist/ (never committed — the commit step above already ran) so the
       # deploy step below places it automatically in the same folder as the other PHP
       # files, avoiding manual navigation into the account's folder structure.
-      - name: Write Gemini config for deploy
+      - name: Write server config for deploy
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          CRON_KEY: ${{ secrets.CRON_KEY }}
+        # Values are base64-encoded JSON so quotes or $ in a password can never break the PHP file.
         run: |
-          cat > dist/api/config.local.php <<PHP
-          <?php
-          return [
-              'GEMINI_API_KEY' => '$GEMINI_API_KEY',
-          ];
-          PHP
+          python3 - <<'PY'
+          import base64, json, os
+          keys = ['GEMINI_API_KEY', 'ONESIGNAL_API_KEY', 'ADMIN_PASSWORD', 'CRON_KEY']
+          blob = base64.b64encode(json.dumps({k: os.environ.get(k, '') for k in keys}).encode()).decode()
+          open('dist/api/config.local.php', 'w').write("<?php\nreturn json_decode(base64_decode('%s'), true);\n" % blob)
+          PY
 
       # Matches the proven-working Hostinger deploy pattern from mantrikatech-solutions:
       # explicit ftps + loose security (Hostinger needs this handshake), absolute server-dir.

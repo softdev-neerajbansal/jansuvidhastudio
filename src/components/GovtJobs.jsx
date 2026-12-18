@@ -1,5 +1,6 @@
 import ToolHeader from './ToolHeader.jsx'
 import { Directory } from './ui.jsx'
+import LatestUpdates, { NotifyCard } from './LatestUpdates.jsx'
 
 /* Official recruitment websites only. cat = filter chip */
 const SITES = [
@@ -41,6 +42,8 @@ export default function GovtJobs({ setActiveTab }) {
   return (
     <div className="flex flex-col gap-6">
       <ToolHeader id="jobs" subtitle="Official recruitment websites for central and state government jobs" onNavigate={setActiveTab} />
+      <NotifyCard />
+      <LatestUpdates mode="jobs" />
       <Directory items={SITES} title="Official recruitment websites" />
     </div>
   )

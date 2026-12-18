@@ -1,79 +1,26 @@
-import { ExternalLink } from 'lucide-react'
-import AdBanner from './AdBanner.jsx'
+import ToolHeader from './ToolHeader.jsx'
+import { Directory } from './ui.jsx'
 
-const RESULTS = [
-  { name:'Results.gov.in',        url:'https://results.gov.in/',                desc:'Official Govt results portal',      icon:'🏛️', color:'#6366f1', popular:true },
-  { name:'DigiLocker Results',    url:'https://results.digilocker.gov.in/',     desc:'Board marksheets & results (Govt)', icon:'🎓', color:'#8b5cf6', popular:true },
-  { name:'NTA Exams',             url:'https://nta.ac.in/',                     desc:'NEET, JEE Main, CUET, UGC-NET',     icon:'📝', color:'#f97316', popular:false },
-  { name:'SSC Results',           url:'https://ssc.gov.in/',desc:'Staff Selection Commission',        icon:'📊', color:'#16a34a', popular:true },
-  { name:'UPSC Results',          url:'https://upsc.gov.in/examinations/results',desc:'IAS/IPS/IFS & other UPSC exams',  icon:'⭐', color:'#eab308', popular:true },
-  { name:'Railway Results (RRB)', url:'https://www.rrbcdg.gov.in/',             desc:'Group D, NTPC, ALP results',       icon:'🚂', color:'#3b82f6', popular:true },
-  { name:'IBPS Results',          url:'https://www.ibps.in/results/',           desc:'Bank PO, Clerk, SO results',       icon:'🏦', color:'#06b6d4', popular:false },
-  { name:'UP Board Results',      url:'https://upmsp.edu.in/',                  desc:'Class 10 & 12 UP Board',           icon:'📚', color:'#ec4899', popular:true },
-  { name:'CBSE Results',          url:'https://cbseresults.nic.in/',            desc:'Class 10 & 12 CBSE results',       icon:'📖', color:'#10b981', popular:true },
-  { name:'UPPSC Results',         url:'https://uppsc.up.nic.in/',              desc:'UP State PSC results',             icon:'🗺️', color:'#f59e0b', popular:false },
-  { name:'Police Result',         url:'https://uppbpb.gov.in/results',         desc:'UP Police Bharti results',         icon:'👮', color:'#6366f1', popular:false },
+/* Official result websites only. cat = filter chip */
+const SITES = [
+  { cat:'Central', name:'Results.gov.in',      desc:'Official Government of India results portal',   url:'https://results.gov.in/' },
+  { cat:'Central', name:'UPSC Results',        desc:'IAS/IPS/IFS and other UPSC exams',              url:'https://upsc.gov.in/examinations/results' },
+  { cat:'Central', name:'SSC',                 desc:'Staff Selection Commission results & admit cards', url:'https://ssc.gov.in/' },
+  { cat:'Central', name:'Railway Recruitment', desc:'RRB Group D, NTPC, ALP results',                 url:'https://www.rrbcdg.gov.in/' },
+  { cat:'Central', name:'IBPS Results',        desc:'Bank PO, Clerk and SO results',                  url:'https://www.ibps.in/results/' },
+  { cat:'Central', name:'NTA Exams',           desc:'NEET, JEE Main, CUET and UGC-NET',               url:'https://nta.ac.in/' },
+  { cat:'Boards',  name:'CBSE Results',        desc:'Class 10 & 12 CBSE results',                    url:'https://cbseresults.nic.in/' },
+  { cat:'Boards',  name:'DigiLocker Results',  desc:'Board marksheets and results',                  url:'https://results.digilocker.gov.in/' },
+  { cat:'Boards',  name:'UP Board',            desc:'Class 10 & 12 UP Board',                        url:'https://upmsp.edu.in/' },
+  { cat:'State',   name:'UPPSC Results',       desc:'Uttar Pradesh Public Service Commission',       url:'https://uppsc.up.nic.in/' },
+  { cat:'State',   name:'UP Police Results',   desc:'UP Police recruitment results',                 url:'https://uppbpb.gov.in/results' },
 ]
 
-export default function SarkariResult({ isDark }) {
-  const cls = isDark
-  const popular = RESULTS.filter(r => r.popular)
-  const others  = RESULTS.filter(r => !r.popular)
-
+export default function SarkariResult({ setActiveTab }) {
   return (
     <div className="flex flex-col gap-6">
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-4"
-          style={{ background:'rgba(239,68,68,0.1)', border:'1px solid rgba(239,68,68,0.25)', color:'#ef4444' }}>
-          📋 Official Result Links
-        </div>
-        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
-          <span style={{ background:'linear-gradient(135deg,#ef4444,#f97316)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>Govt Exam Results</span> & Admit Cards
-        </h1>
-        <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Official websites for sarkari exam results, answer keys and admit cards</p>
-      </div>
-
-      <AdBanner size="leaderboard" />
-
-      <div className="card p-5">
-        <h3 className={`font-bold mb-4 flex items-center gap-2 ${cls?'text-white':'text-slate-900'}`}>
-          🔥 Popular Result Portals
-        </h3>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {popular.map(r => (
-            <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-3 p-4 rounded-xl transition-all hover:scale-[1.02] group"
-              style={{ background:isDark?`${r.color}08`:'#f8fafc', border:isDark?`1px solid ${r.color}25`:'1px solid #e5e7eb' }}>
-              <span className="text-2xl">{r.icon}</span>
-              <div className="flex-1 min-w-0">
-                <div className={`font-bold text-sm ${cls?'text-white':'text-slate-900'}`}>{r.name}</div>
-                <div className="text-xs mt-0.5" style={{ color:r.color }}>{r.desc}</div>
-              </div>
-              <ExternalLink size={13} style={{ color:r.color }} className="opacity-60 group-hover:opacity-100 flex-shrink-0" />
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <AdBanner size="in-article" />
-
-      <div className="card p-5">
-        <h3 className={`font-bold mb-4 ${cls?'text-white':'text-slate-900'}`}>More Result Links</h3>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {others.map(r => (
-            <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-3 p-3 rounded-xl transition-all hover:scale-[1.02] group"
-              style={{ background:isDark?'rgba(255,255,255,0.03)':'#f8fafc', border:isDark?'1px solid rgba(255,255,255,0.07)':'1px solid #e5e7eb' }}>
-              <span className="text-xl">{r.icon}</span>
-              <div className="flex-1 min-w-0">
-                <div className={`font-semibold text-sm ${cls?'text-white':'text-slate-900'}`}>{r.name}</div>
-                <div className={`text-xs ${cls?'text-slate-400':'text-slate-500'}`}>{r.desc}</div>
-              </div>
-              <ExternalLink size={13} className="opacity-40 group-hover:opacity-80 flex-shrink-0 text-slate-400" />
-            </a>
-          ))}
-        </div>
-      </div>
+      <ToolHeader id="sarkari" title="Govt Exam Results & Admit Cards" subtitle="Official websites for sarkari exam results, answer keys and admit cards" onNavigate={setActiveTab} />
+      <Directory items={SITES} title="Official result websites" />
     </div>
   )
 }

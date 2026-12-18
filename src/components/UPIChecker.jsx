@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { CheckCircle, XCircle } from 'lucide-react'
-import AdBanner from './AdBanner.jsx'
-
+import { CheckCircle, XCircle, AlertTriangle } from 'lucide-react'
+import ToolHeader from './ToolHeader.jsx'
 const UPI_HANDLES = {
   '@ybl':         { app:'PhonePe',       bank:'Yes Bank Limited',         icon:'💜' },
   '@ibl':         { app:'PhonePe',       bank:'IndusInd Bank',            icon:'💜' },
@@ -59,96 +58,66 @@ function validateUPI(upi) {
   }
 }
 
-export default function UPIChecker({ isDark }) {
+export default function UPIChecker({ setActiveTab }) {
   const [input, setInput] = useState('')
   const [result, setResult] = useState(null)
-  const cls = isDark
+
+  const check = (e) => { e.preventDefault(); setResult(validateUPI(input) || { valid:false, msg:'Please enter a UPI ID.' }) }
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-4"
-          style={{ background:'rgba(16,185,129,0.1)', border:'1px solid rgba(16,185,129,0.25)', color:'#10b981' }}>
-          💳 UPI ID Checker
+      <ToolHeader id="upi" subtitle="Check a UPI ID's format and see which app or bank its handle belongs to" onNavigate={setActiveTab} />
+
+      <form className="card tool-form" onSubmit={check} noValidate>
+        <div className="field">
+          <label htmlFor="upi-in">UPI ID</label>
+          <input id="upi-in" className="inp inp-code" placeholder="e.g. yourname@oksbi" inputMode="email"
+            autoComplete="off" autoCapitalize="none" spellCheck={false} value={input}
+            onChange={e => { setInput(e.target.value.toLowerCase().trim()); setResult(null) }} />
+          <p className="help">Format: name@handle. The part after @ shows the app or bank.</p>
         </div>
-        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
-          Verify Your <span style={{ background:'linear-gradient(135deg,#10b981,#06b6d4)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>UPI ID</span>
-        </h1>
-        <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Validate format and identify bank/app from UPI handle</p>
-      </div>
+        <button type="submit" className="btn btn-primary btn-lg">Verify</button>
+      </form>
 
-      <AdBanner size="leaderboard" />
-
-      <div className="card p-6 flex flex-col gap-4">
-        <label className={`block text-sm font-semibold mb-1 ${cls?'text-slate-300':'text-slate-700'}`}>Enter UPI ID</label>
-        <div className="flex gap-3">
-          <input className="inp font-mono text-lg flex-1" placeholder="e.g. yourname@oksbi"
-            value={input} onChange={e => { setInput(e.target.value.toLowerCase()); setResult(null) }}
-            onKeyDown={e => e.key==='Enter' && setResult(validateUPI(input))} />
-          <button className="btn-saffron px-8" style={{ background:'linear-gradient(135deg,#10b981,#059669)' }}
-            onClick={() => setResult(validateUPI(input))}>
-            Verify
-          </button>
-        </div>
-      </div>
-
-      {result && (
-        result.valid ? (
-          <div className="card p-6 flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <CheckCircle size={28} className="text-emerald-500" />
+      <div aria-live="polite">
+        {result && (result.valid ? (
+          <div className="card result-card">
+            <div className="result-ok">
+              <CheckCircle size={26} />
               <div>
-                <div className={`font-black text-xl ${cls?'text-white':'text-slate-900'}`}>Valid UPI ID</div>
-                <div className="text-emerald-500 font-mono font-semibold">{result.upi}</div>
+                <p className="font-bold text-lg">Format is correct</p>
+                <p className="text-sm font-mono">{result.upi}</p>
               </div>
             </div>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {[
-                { label:'UPI Username', val:result.username, icon:'👤' },
-                { label:'UPI Handle', val:result.handle, icon:'🔗' },
-                { label:'Payment App', val:result.app, icon:result.icon },
-                { label:'Bank / PSP', val:result.bank, icon:'🏦' },
-              ].map(({ label, val, icon }) => (
-                <div key={label} className="p-4 rounded-xl flex items-start gap-3" style={{ background:isDark?'rgba(16,185,129,0.06)':'#f0fdf4', border:isDark?'1px solid rgba(16,185,129,0.15)':'1px solid #d1fae5' }}>
-                  <span className="text-xl">{icon}</span>
-                  <div>
-                    <div className={`text-xs font-semibold mb-0.5 ${cls?'text-slate-400':'text-slate-500'}`}>{label}</div>
-                    <div className={`font-bold text-sm ${cls?'text-white':'text-slate-900'}`}>{val}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <dl className="kv">
+              <div><dt>Username</dt><dd>{result.username}</dd></div>
+              <div><dt>Handle</dt><dd className="font-mono">{result.handle}</dd></div>
+              <div><dt>App</dt><dd>{result.app}</dd></div>
+              <div><dt>Bank / PSP</dt><dd>{result.bank}</dd></div>
+            </dl>
             {!result.known && (
-              <div className="flex items-center gap-2 p-3 rounded-xl text-sm" style={{ background:'rgba(245,158,11,0.08)', border:'1px solid rgba(245,158,11,0.2)' }}>
-                <span>⚠️</span>
-                <span className="text-amber-500">Handle @{result.handle.slice(1)} not in our database — may still be valid. Check with your bank.</span>
-              </div>
+              <div className="result-warn"><AlertTriangle size={18} /><span>Handle {result.handle} is not in our list. It may still be valid. Check the name in your UPI app.</span></div>
             )}
+            <p className="help">This does not confirm the ID exists. Your UPI app shows the registered name before you pay.</p>
           </div>
         ) : (
-          <div className="flex items-center gap-3 p-4 rounded-xl" style={{ background:'rgba(239,68,68,0.08)', border:'1px solid rgba(239,68,68,0.2)' }}>
-            <XCircle size={20} className="text-red-400 flex-shrink-0" />
-            <span className="text-red-400 font-medium text-sm">{result.msg}</span>
-          </div>
-        )
-      )}
-
-      <AdBanner size="in-article" />
-
-      <div className="card p-5">
-        <h3 className={`font-bold mb-4 ${cls?'text-white':'text-slate-900'}`}>Popular UPI Handles</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          {Object.entries(UPI_HANDLES).slice(0, 18).map(([handle, info]) => (
-            <div key={handle} className="p-3 rounded-xl" style={{ background:isDark?'rgba(255,255,255,0.03)':'#f8fafc', border:isDark?'1px solid rgba(16,185,129,0.1)':'1px solid #e5e7eb' }}>
-              <div className="flex items-center gap-1.5 mb-0.5">
-                <span>{info.icon}</span>
-                <span className="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400">{handle}</span>
-              </div>
-              <div className={`text-xs ${cls?'text-slate-400':'text-slate-500'}`}>{info.app}</div>
-            </div>
-          ))}
-        </div>
+          <div className="result-err"><XCircle size={22} /><span>{result.msg}</span></div>
+        ))}
       </div>
+
+      <section className="card p-5 sm:p-6" aria-labelledby="handles-h">
+        <h2 id="handles-h" className="h-section mb-4">UPI handle → app / bank</h2>
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead><tr><th>Handle</th><th>App</th><th>Bank / PSP</th></tr></thead>
+            <tbody>
+              {Object.entries(UPI_HANDLES).map(([h, info]) => (
+                <tr key={h}><td className="font-mono font-semibold">{h}</td><td>{info.app}</td><td>{info.bank}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   )
 }

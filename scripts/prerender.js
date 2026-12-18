@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { ROUTES, NOT_FOUND, SITE_URL, SITE_NAME, CONTENT_UPDATED, TOOL_ROUTES, INFO_ROUTES } from '../src/routes.js'
 import { GUIDES } from '../src/content/guides.js'
 import { INFO_PAGES } from '../src/content/infoPages.js'
+import { TOOL_EXTRAS, HOME_FAQS } from '../src/content/toolExtras.js'
 
 const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
@@ -43,17 +44,28 @@ const navHtml = () =>
 
 function bodyFor(route) {
   if (route.kind === 'home') {
-    return `<h1>${esc(SITE_NAME)} – free tools for everyday Indian paperwork</h1>
+    return `<h1>Free tools for everyday Indian paperwork</h1>
 <p>${esc(route.desc)}</p>
-<ul>${TOOL_ROUTES.map(r => `<li><a href="${r.path}">${esc(r.name)}</a> – ${esc(r.desc)}</li>`).join('')}</ul>`
+<ul>${TOOL_ROUTES.map(r => `<li><a href="${r.path}">${esc(r.name)}</a> – ${esc(r.desc)}</li>`).join('')}</ul>
+<h2>Frequently asked questions</h2>
+${HOME_FAQS.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}`
   }
   if (route.kind === 'tool') {
     const g = GUIDES[route.id]
+    const x = TOOL_EXTRAS[route.id]
     return `<h1>${esc(route.name)}</h1>
 <p>${esc(route.desc)}</p>
+<h2>How to use</h2>
+<ol>${x.howTo.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
 <h2>${esc(g.heading)}</h2>
 ${g.intro.map(p => `<p>${esc(p)}</p>`).join('')}
 ${sectionsHtml(g.sections)}
+<h2>Official portal</h2>
+<p><a href="${x.official.url}" rel="noopener">${esc(x.official.label)}</a> – ${esc(x.official.note)}</p>
+<h2>Stay safe</h2>
+<ul>${x.safety.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+<h2>Related tools</h2>
+<ul>${x.related.map(id => ROUTES.find(r => r.id === id)).map(r => `<li><a href="${r.path}">${esc(r.name)}</a></li>`).join('')}</ul>
 <h2>Frequently asked questions</h2>
 ${g.faqs.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}
 <p>Source: ${esc(g.source)}</p>`
@@ -62,6 +74,17 @@ ${g.faqs.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}
   return `<h1>${esc(page.heading)}</h1>
 ${page.updated ? `<p>Last updated: ${esc(page.updated)}</p>` : ''}
 ${sectionsHtml(page.sections)}`
+}
+
+function faqSchema(route) {
+  const faqs = route.kind === 'home' ? HOME_FAQS : route.kind === 'tool' ? GUIDES[route.id].faqs : null
+  if (!faqs) return ''
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }
+  return `<script type="application/ld+json">${JSON.stringify(data)}</script>\n`
 }
 
 function breadcrumb(route) {
@@ -89,9 +112,9 @@ function render(route) {
   if (url) {
     html = swap(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`, 'canonical')
     html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`, 'og:url')
-    html = html.replace('</head>', `${breadcrumb(route)}</head>`)
+    html = html.replace('</head>', `${breadcrumb(route)}${faqSchema(route)}</head>`)
     html = swap(html, /<div id="root"><\/div>/,
-      `<div id="root"><div style="max-width:72rem;margin:0 auto;padding:110px 1rem 3rem;line-height:1.6">${navHtml()}\n<main>${bodyFor(route)}</main></div></div>`, '#root')
+      `<div id="root"><div style="max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem;line-height:1.6">${navHtml()}\n<main>${bodyFor(route)}</main></div></div>`, '#root')
   } else {
     // 404 page: never indexed, no canonical
     html = swap(html, /<link rel="canonical"[^>]*>\n?/, '', 'canonical')

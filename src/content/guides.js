@@ -234,6 +234,8 @@ export const GUIDES = {
     faqs: [
       { q: 'What is e-EPIC?', a: 'e-EPIC is a digital, downloadable version of your voter ID card. You can download it from the ECI voter portal using your EPIC number and the mobile number registered with it.' },
       { q: 'How do I find my polling booth?', a: 'Search your name on the ECI electoral search website. The result shows your polling station, or call the voter helpline 1950.' },
+      { q: 'Which documents do I need to register?', a: 'A recent photo, proof of age (such as a birth certificate, Class 10 marksheet or passport) and proof of address (such as a utility bill, bank passbook or passport). The form lists all accepted documents.' },
+      { q: 'How do I track my application?', a: 'Use the reference number you received after applying to track the status on the ECI voter portal.' },
     ],
     source: 'Based on information from the Election Commission of India. All service links go to official ECI websites.',
   },

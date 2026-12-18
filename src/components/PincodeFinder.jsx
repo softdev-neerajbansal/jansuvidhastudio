@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import ToolHeader from './ToolHeader.jsx'
 import { Search, MapPin, AlertCircle, Package, Building } from 'lucide-react'
-import AdBanner from './AdBanner.jsx'
+import { CopyButton, WhatsAppShare } from './ui.jsx'
 import { PINCODE_API, POSTOFF_API } from '../config.js'
 
 const TYPE_COLOR = {
@@ -9,7 +10,7 @@ const TYPE_COLOR = {
   'Branch Post Office': '#3b82f6',
 }
 
-export default function PincodeFinder({ isDark }) {
+export default function PincodeFinder({ isDark, setActiveTab }) {
   const [mode,    setMode]    = useState('pin')   // 'pin' | 'city'
   const [query,   setQuery]   = useState('')
   const [results, setResults] = useState(null)
@@ -59,21 +60,8 @@ export default function PincodeFinder({ isDark }) {
   return (
     <div className="flex flex-col gap-6">
       {/* Header */}
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-4"
-          style={{ background: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.25)', color: '#16a34a' }}>
-          📮 PIN Code Finder
-        </div>
-        <h1 className={`text-3xl font-black mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
-          Find <span style={{ background:'linear-gradient(135deg,#16a34a,#15803d)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>PIN Code</span> Details
-        </h1>
-        <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-          Search post offices by PIN code or city name — get delivery status & location details
-        </p>
-      </div>
+      <ToolHeader id="pin" subtitle="Search by PIN code or by town / post office name" onNavigate={setActiveTab} />
 
-      {/* Top Ad */}
-      <AdBanner size="leaderboard" />
 
       {/* Search card */}
       <div className="card p-6">
@@ -88,12 +76,12 @@ export default function PincodeFinder({ isDark }) {
           </button>
         </div>
 
-        <label className={`block text-sm font-semibold mb-2 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+        <label htmlFor="pin-in" className="block text-sm font-semibold mb-2" style={{ color:'var(--text)' }}>
           {mode === 'pin' ? 'Enter 6-Digit PIN Code' : 'Enter City or Post Office Name'}
         </label>
         <div className="flex gap-3">
           <div className="relative flex-1">
-            <input
+            <input id="pin-in" autoComplete="off"
               className={`inp ${mode === 'pin' ? 'font-mono tracking-widest text-lg' : ''}`}
               placeholder={mode === 'pin' ? 'e.g. 250001' : 'e.g. Meerut, Laxmi Nagar'}
               value={query}
@@ -136,7 +124,7 @@ export default function PincodeFinder({ isDark }) {
 
       {/* Results */}
       {results && (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4" aria-live="polite">
           {/* Meta */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -144,10 +132,10 @@ export default function PincodeFinder({ isDark }) {
               <span className={`font-semibold text-sm ${isDark ? 'text-white' : 'text-slate-900'}`}>
                 {meta.count} Post Office{meta.count > 1 ? 's' : ''} Found
               </span>
-              {results[0]?.Pincode && (
-                <span className="ml-2 px-3 py-0.5 rounded-full text-xs font-black font-mono"
-                  style={{ background: 'rgba(22,163,74,0.12)', color: '#16a34a', border: '1px solid rgba(22,163,74,0.25)' }}>
-                  PIN: {results[0].Pincode}
+              {results[0]?.Pincode && mode === 'pin' && (
+                <span className="ml-2 flex items-center gap-2">
+                  <span className="px-3 py-0.5 rounded-full text-sm font-bold font-mono tag tag-ok">PIN {results[0].Pincode}</span>
+                  <CopyButton text={results[0].Pincode} />
                 </span>
               )}
             </div>
@@ -155,6 +143,10 @@ export default function PincodeFinder({ isDark }) {
               {results[0]?.State}, {results[0]?.Country}
             </span>
           </div>
+
+          <div><WhatsAppShare text={mode === 'pin'
+            ? `PIN code ${results[0]?.Pincode}: ${results.map(p => p.Name).slice(0, 8).join(', ')}${results.length > 8 ? '…' : ''}\n${results[0]?.District}, ${results[0]?.State}`
+            : results.slice(0, 8).map(p => `${p.Name} – ${p.Pincode}`).join('\n')} /></div>
 
           {/* Summary card */}
           <div className="card p-5 relative overflow-hidden">
@@ -175,9 +167,6 @@ export default function PincodeFinder({ isDark }) {
             </div>
           </div>
 
-          {/* In-article ad */}
-          <AdBanner size="in-article" />
-
           {/* Post offices grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {results.map((po, i) => {
@@ -188,7 +177,7 @@ export default function PincodeFinder({ isDark }) {
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm"
                         style={{ background: `${color}22`, border: `1.5px solid ${color}40`, color }}>
-                        📮
+                        <Package size={15} />
                       </div>
                       <div>
                         <div className={`text-sm font-bold leading-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>{po.Name}</div>
@@ -204,13 +193,17 @@ export default function PincodeFinder({ isDark }) {
                       { label: 'Block',     val: po.Block },
                       { label: 'Taluk',     val: po.Taluk },
                       { label: 'Circle',    val: po.Circle },
-                      { label: 'PIN Code',  val: po.Pincode },
                     ].map(({ label, val }) => val && val !== 'NA' ? (
                       <div key={label} className="flex gap-2 text-xs">
                         <span className={`w-16 flex-shrink-0 font-semibold ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{label}</span>
                         <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>{val}</span>
                       </div>
                     ) : null)}
+                    <div className="flex items-center gap-2 mt-2">
+                      <span className="text-xs font-semibold" style={{ color:'var(--muted)' }}>PIN</span>
+                      <span className="font-mono font-bold" style={{ color:'var(--text)' }}>{po.Pincode}</span>
+                      <CopyButton text={po.Pincode} />
+                    </div>
                   </div>
                 </div>
               )
@@ -229,9 +222,9 @@ export default function PincodeFinder({ isDark }) {
           </p>
           <div className="grid sm:grid-cols-3 gap-3 text-left">
             {[
-              { icon:'1️⃣', title:'First Digit', desc:'Identifies one of 9 postal zones in India' },
-              { icon:'2️⃣', title:'Second Digit', desc:'Identifies the sub-zone within that region' },
-              { icon:'3️⃣', title:'Next 4 Digits', desc:'Uniquely identify the post office in that sub-zone' },
+              { icon:'1️⃣', title:'First Digit', desc:'Postal region (1–8 regions, 9 = Army Postal Service)' },
+              { icon:'2️⃣', title:'First 3 Digits', desc:'Together point to the sorting district' },
+              { icon:'3️⃣', title:'Last 3 Digits', desc:'Identify the delivery post office' },
             ].map(({ icon, title, desc }) => (
               <div key={title} className="p-4 rounded-xl"
                 style={{ background: isDark ? 'rgba(255,255,255,0.03)' : '#f8fafc', border: isDark ? '1px solid rgba(22,163,74,0.1)' : '1px solid #e5e7eb' }}>

@@ -1,101 +1,78 @@
 import { useState } from 'react'
-import { ExternalLink, Train } from 'lucide-react'
-import AdBanner from './AdBanner.jsx'
+import { ExternalLink } from 'lucide-react'
+import ToolHeader from './ToolHeader.jsx'
+import { DirectoryCard } from './ui.jsx'
+
+const PNR_URL = 'https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html'
 
 const PNR_SITES = [
-  { name:'Indian Railways Official', url:'https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html', icon:'🚂', tag:'Official' },
-  { name:'IRCTC',                    url:'https://www.irctc.co.in/nget/train-search',                  icon:'🎫', tag:'Official' },
-  { name:'NTES – Train Running Status', url:'https://enquiry.indianrail.gov.in/mntes/',           icon:'📍', tag:'Official' },
-  { name:'Rail Madad (Complaints)',  url:'https://railmadad.indianrailways.gov.in/',                icon:'🛟', tag:'Official' },
+  { name:'Indian Railways PNR Enquiry', desc:'Official PNR status from the railway system', url: PNR_URL },
+  { name:'IRCTC',                       desc:'Book tickets and see your bookings',          url:'https://www.irctc.co.in/nget/train-search' },
+  { name:'NTES – Train Running Status', desc:'Live running status of trains',               url:'https://enquiry.indianrail.gov.in/mntes/' },
+  { name:'Rail Madad',                  desc:'Complaints and help during your journey',     url:'https://railmadad.indianrailways.gov.in/' },
 ]
 
+/* tone: ok | warn | bad — colour-coded in the table */
 const STATUS_CODES = [
-  { code:'CNF',  desc:'Confirmed',           color:'#16a34a' },
-  { code:'WL',   desc:'Waiting List',         color:'#f97316' },
-  { code:'RAC',  desc:'Reservation Against Cancellation', color:'#eab308' },
-  { code:'PQWL', desc:'Pooled Quota Waiting List', color:'#f97316' },
-  { code:'GNWL', desc:'General Waiting List', color:'#f97316' },
-  { code:'CAN',  desc:'Cancelled',           color:'#ef4444' },
-  { code:'REGRET', desc:'No Berth Available', color:'#ef4444' },
-  { code:'TQWL', desc:'Tatkal Waiting List',  color:'#f97316' },
+  { code:'CNF',    desc:'Confirmed – berth or seat allotted',            tone:'ok' },
+  { code:'RAC',    desc:'Reservation Against Cancellation – can travel, may share a berth', tone:'warn' },
+  { code:'WL',     desc:'Waiting List',                                  tone:'warn' },
+  { code:'GNWL',   desc:'General Waiting List – best chance to confirm', tone:'warn' },
+  { code:'PQWL',   desc:'Pooled Quota Waiting List – lower chance',      tone:'warn' },
+  { code:'RLWL',   desc:'Remote Location Waiting List',                  tone:'warn' },
+  { code:'TQWL',   desc:'Tatkal Waiting List',                           tone:'warn' },
+  { code:'CAN',    desc:'Cancelled',                                     tone:'bad' },
+  { code:'REGRET', desc:'No berth available – booking not possible',     tone:'bad' },
 ]
 
-export default function TrainPNR({ isDark }) {
+export default function TrainPNR({ setActiveTab }) {
   const [pnr, setPnr] = useState('')
-  const cls = isDark
+  const [err, setErr] = useState('')
 
-  const openSite = (url) => {
-    window.open(url, '_blank', 'noopener,noreferrer')
-  }
-
-  const openWithPNR = (url) => {
-    window.open(url, '_blank', 'noopener,noreferrer')
+  const check = (e) => {
+    e.preventDefault()
+    if (pnr.length !== 10) { setErr('PNR must be exactly 10 digits.'); return }
+    setErr('')
+    window.open(PNR_URL, '_blank', 'noopener,noreferrer')
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-4"
-          style={{ background:'rgba(59,130,246,0.1)', border:'1px solid rgba(59,130,246,0.25)', color:'#3b82f6' }}>
-          🚂 Train PNR Status
+      <ToolHeader id="pnr" subtitle="Check your PNR on the official Indian Railways website and understand the status codes" onNavigate={setActiveTab} />
+
+      <form className="card tool-form" onSubmit={check} noValidate>
+        <div className="field">
+          <label htmlFor="pnr-in">10-digit PNR number</label>
+          <input id="pnr-in" className="inp inp-code" placeholder="e.g. 2345678901" maxLength={10}
+            inputMode="numeric" autoComplete="off" value={pnr} aria-invalid={!!err} aria-describedby="pnr-help pnr-err"
+            onChange={e => { setPnr(e.target.value.replace(/\D/g, '')); setErr('') }} />
+          <p id="pnr-help" className="help">Printed at the top of your ticket and in your booking SMS.</p>
+          <p id="pnr-err" className="field-error" aria-live="polite">{err}</p>
         </div>
-        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
-          Check <span style={{ background:'linear-gradient(135deg,#3b82f6,#6366f1)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>Train PNR</span> Status
-        </h1>
-        <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Enter your 10-digit PNR and check status on official railways portal</p>
-      </div>
+        <button type="submit" className="btn btn-primary btn-lg">Check Status <ExternalLink size={18} /></button>
+        <p className="help">Opens the official Indian Railways PNR enquiry page, where you enter the PNR and captcha.</p>
+      </form>
 
-      <AdBanner size="leaderboard" />
-
-      <div className="card p-6 flex flex-col gap-4">
-        <label className={`block text-sm font-semibold mb-1 ${cls?'text-slate-300':'text-slate-700'}`}>Enter 10-Digit PNR Number</label>
-        <div className="flex gap-3">
-          <input className="inp font-mono tracking-widest text-lg flex-1" placeholder="e.g. 2345678901"
-            maxLength={10} inputMode="numeric" value={pnr}
-            onChange={e => setPnr(e.target.value.replace(/\D/g,''))} />
-          <button className="btn-saffron px-6"
-            style={{ background:'linear-gradient(135deg,#3b82f6,#4f46e5)' }}
-            onClick={() => openWithPNR(`https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html`)}>
-            <ExternalLink size={16} /> Check Status
-          </button>
+      <section className="card p-5 sm:p-6" aria-labelledby="codes-h">
+        <h2 id="codes-h" className="h-section mb-4">PNR status codes explained</h2>
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+            <tbody>
+              {STATUS_CODES.map(({ code, desc, tone }) => (
+                <tr key={code}><td><span className={`tag tag-${tone}`}>{code}</span></td><td>{desc}</td></tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        <p className={`text-xs ${cls?'text-slate-500':'text-slate-400'}`}>
-          PNR is printed on your ticket — top left corner. It is a 10-digit number.
-        </p>
-      </div>
+      </section>
 
-      {/* Quick check buttons */}
-      <div className="card p-5">
-        <h3 className={`font-bold mb-4 ${cls?'text-white':'text-slate-900'}`}>Check PNR on Official Sites</h3>
+      <section className="flex flex-col gap-3" aria-labelledby="sites-h">
+        <h2 id="sites-h" className="h-section">Official railway websites</h2>
         <div className="grid sm:grid-cols-2 gap-3">
-          {PNR_SITES.map(site => (
-            <button key={site.name} onClick={() => openWithPNR(site.url)}
-              className="flex items-center gap-3 p-4 rounded-xl text-left transition-all hover:scale-[1.02]"
-              style={{ background:isDark?'rgba(59,130,246,0.06)':'#eff6ff', border:isDark?'1px solid rgba(59,130,246,0.15)':'1px solid #bfdbfe' }}>
-              <span className="text-2xl">{site.icon}</span>
-              <div className="flex-1 min-w-0">
-                <div className={`font-semibold text-sm ${cls?'text-white':'text-slate-900'}`}>{site.name}</div>
-                <div className="text-xs text-blue-500">{site.tag}</div>
-              </div>
-              <ExternalLink size={14} className="text-blue-400 flex-shrink-0" />
-            </button>
-          ))}
+          {PNR_SITES.map(s => <DirectoryCard key={s.name} item={s} />)}
         </div>
-      </div>
-
-      <AdBanner size="in-article" />
-
-      <div className="card p-5">
-        <h3 className={`font-bold mb-4 ${cls?'text-white':'text-slate-900'}`}>PNR Status Codes Explained</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {STATUS_CODES.map(({ code, desc, color }) => (
-            <div key={code} className="p-3 rounded-xl" style={{ background:isDark?'rgba(255,255,255,0.03)':'#f8fafc', border:`1px solid ${color}25` }}>
-              <div className="font-black font-mono text-base mb-1" style={{ color }}>{code}</div>
-              <div className={`text-xs ${cls?'text-slate-400':'text-slate-500'}`}>{desc}</div>
-            </div>
-          ))}
-        </div>
-      </div>
+      </section>
     </div>
   )
 }

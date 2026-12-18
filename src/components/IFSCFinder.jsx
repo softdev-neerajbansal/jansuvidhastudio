@@ -1,9 +1,10 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
+import ToolHeader from './ToolHeader.jsx'
 import {
   Search, Copy, CheckCircle, AlertCircle, Building2,
   MapPin, CreditCard, ChevronDown, X
 } from 'lucide-react'
-import AdBanner from './AdBanner.jsx'
+import { CopyButton, WhatsAppShare } from './ui.jsx'
 import { IFSC_API } from '../config.js'
 
 /* ── Module-level IFSC index (persists across re-renders) ─── */
@@ -235,7 +236,7 @@ function buildIndex(csvText) {
 
 /* ─────────────────────────────────────────────────────────── */
 
-export default function IFSCFinder({ isDark }) {
+export default function IFSCFinder({ isDark, setActiveTab }) {
   const [mode, setMode] = useState('ifsc2branch')
 
   /* IFSC → Branch */
@@ -374,20 +375,7 @@ export default function IFSCFinder({ isDark }) {
     <div className="flex flex-col gap-6">
 
       {/* Header */}
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-4"
-          style={{ background:'rgba(249,115,22,0.1)', border:'1px solid rgba(249,115,22,0.2)', color:'#f97316' }}>
-          🏦 IFSC Code Finder
-        </div>
-        <h1 className={`text-3xl font-black mb-2 ${isDark?'text-white':'text-slate-900'}`}>
-          Find <span className="grad-text-saffron">IFSC Code</span> — Two Ways
-        </h1>
-        <p className={`text-sm ${isDark?'text-slate-400':'text-slate-500'}`}>
-          Look up by IFSC code ↔ or search by bank + city/branch name
-        </p>
-      </div>
-
-      <AdBanner size="leaderboard" />
+      <ToolHeader id="ifsc" subtitle="Look up an IFSC code, or find it from the bank, state and branch name" onNavigate={setActiveTab} />
 
       {/* Mode switcher */}
       <div className="flex gap-2 p-1.5 rounded-2xl w-fit mx-auto"
@@ -406,13 +394,13 @@ export default function IFSCFinder({ isDark }) {
       {mode === 'ifsc2branch' && (
         <div className="flex flex-col gap-5">
           <div className="card p-6">
-            <label className={`block text-sm font-semibold mb-2 ${isDark?'text-slate-300':'text-slate-700'}`}>
-              Enter IFSC Code
+            <label htmlFor="ifsc-in" className="block text-sm font-semibold mb-2" style={{ color:'var(--text)' }}>
+              IFSC code (11 characters)
             </label>
             <div className="flex gap-3">
               <div className="relative flex-1">
-                <input
-                  className="inp uppercase font-mono tracking-widest text-lg"
+                <input id="ifsc-in" autoComplete="off" autoCapitalize="characters" spellCheck={false}
+                  className="inp inp-code uppercase"
                   placeholder="e.g. SBIN0005943"
                   value={ifscQuery}
                   onChange={e => { setIfscQuery(e.target.value.toUpperCase()); setIfscErr('') }}
@@ -449,7 +437,7 @@ export default function IFSCFinder({ isDark }) {
           )}
 
           {ifscData && (
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4" aria-live="polite">
               {/* IFSC highlight card */}
               <div className="card p-6 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-48 h-48 opacity-5 rounded-full"
@@ -464,6 +452,16 @@ export default function IFSCFinder({ isDark }) {
                       </button>
                     </div>
                     <p className={`text-xs mt-1 ${isDark?'text-slate-500':'text-slate-400'}`}>Bank Code: {ifscData.BANKCODE}</p>
+                    {ifscData.MICR && (
+                      <div className="flex items-center gap-3 mt-3">
+                        <span className="text-xs font-semibold" style={{ color:'var(--muted)' }}>MICR</span>
+                        <span className="font-mono font-bold text-lg" style={{ color:'var(--text)' }}>{ifscData.MICR}</span>
+                        <CopyButton text={ifscData.MICR} />
+                      </div>
+                    )}
+                    <div className="mt-4">
+                      <WhatsAppShare text={`${ifscData.BANK}, ${ifscData.BRANCH}\nIFSC: ${ifscData.IFSC}${ifscData.MICR ? `\nMICR: ${ifscData.MICR}` : ''}\n${ifscData.ADDRESS || ''}`} />
+                    </div>
                   </div>
                   <div className={`text-right ${isDark?'text-slate-200':'text-slate-800'}`}>
                     <p className="font-black text-xl">{ifscData.BANK}</p>
@@ -471,8 +469,6 @@ export default function IFSCFinder({ isDark }) {
                   </div>
                 </div>
               </div>
-
-              <AdBanner size="in-article" />
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="card p-5">
@@ -542,7 +538,7 @@ export default function IFSCFinder({ isDark }) {
         <div className="flex flex-col gap-5">
           <div className="card p-6 flex flex-col gap-4">
             <div>
-              <label className={`block text-sm font-semibold mb-2 ${isDark?'text-slate-300':'text-slate-700'}`}>Select Bank *</label>
+              <label className="block text-sm font-semibold mb-2" style={{ color:'var(--text)' }}>Bank <span style={{ color:'var(--muted)' }}>(required)</span></label>
               <BankCombobox
                 value={selBank}
                 onChange={code => { setSelBank(code); setSrResults([]); setSrErr('') }}
@@ -552,16 +548,16 @@ export default function IFSCFinder({ isDark }) {
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className={`block text-sm font-semibold mb-2 ${isDark?'text-slate-300':'text-slate-700'}`}>City / District</label>
-                <input className="inp" placeholder="e.g. Meerut, Delhi, Mumbai"
+                <label htmlFor="ifsc-city" className="block text-sm font-semibold mb-2" style={{ color:'var(--text)' }}>City / District</label>
+                <input id="ifsc-city" className="inp" placeholder="e.g. Meerut, Delhi, Mumbai"
                   value={cityQ} onChange={e=>{setCityQ(e.target.value);setSrErr('')}}
                   onKeyDown={e=>e.key==='Enter'&&searchByBranch()} />
               </div>
               <div>
-                <label className={`block text-sm font-semibold mb-2 ${isDark?'text-slate-300':'text-slate-700'}`}>
+                <label htmlFor="ifsc-branch" className="block text-sm font-semibold mb-2" style={{ color:'var(--text)' }}>
                   Branch Name <span className={isDark?'text-slate-500':'text-slate-400'}>(optional)</span>
                 </label>
-                <input className="inp" placeholder="e.g. Main Branch, Cantt"
+                <input id="ifsc-branch" className="inp" placeholder="e.g. Main Branch, Cantt"
                   value={branchQ} onChange={e=>{setBranchQ(e.target.value);setSrErr('')}}
                   onKeyDown={e=>e.key==='Enter'&&searchByBranch()} />
               </div>
@@ -602,15 +598,13 @@ export default function IFSCFinder({ isDark }) {
 
           {/* Results */}
           {srResults.length > 0 && (
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3" aria-live="polite">
               <div className="flex items-center justify-between">
                 <span className={`font-semibold text-sm ${isDark?'text-white':'text-slate-900'}`}>
                   {srTotal > 50 ? `Showing top 50 of ${srTotal}` : `${srTotal} branch${srTotal!==1?'es':''}`} found
                 </span>
                 {srTotal > 50 && <span className="text-xs text-orange-400">Narrow down with a specific branch name</span>}
               </div>
-
-              <AdBanner size="in-article" />
 
               <div className="flex flex-col gap-3">
                 {srResults.map((item, i) => (
@@ -649,7 +643,8 @@ export default function IFSCFinder({ isDark }) {
                       {[['RTGS',item.RTGS],['NEFT',item.NEFT],['IMPS',item.IMPS],['UPI',item.UPI]].map(([label,val])=>(
                         <span key={label} className={val?'badge-yes':'badge-no'}>{label}</span>
                       ))}
-                      {item.MICR && <span className={`text-xs font-mono ${isDark?'text-slate-500':'text-slate-400'}`}>MICR: {item.MICR}</span>}
+                      {item.MICR && <span className="text-xs font-mono flex items-center gap-2" style={{ color:'var(--muted)' }}>MICR: {item.MICR} <CopyButton text={item.MICR} /></span>}
+                      <span className="ml-auto"><WhatsAppShare text={`${item.BRANCH}\nIFSC: ${item.IFSC}${item.MICR ? `\nMICR: ${item.MICR}` : ''}\n${item.ADDRESS || ''}`} /></span>
                     </div>
                   </div>
                 ))}

@@ -52,7 +52,8 @@ function AdUnit({ client, slot, minH, label, className, insRef }) {
   }, [])
 
   return (
-    <div className={`w-full ${className}`}>
+    /* Fixed-height reserved box so the page does not jump when the ad loads (CLS) */
+    <div className={`ad-slot w-full ${className}`} style={{ height: minH, overflow: 'hidden' }} aria-label="Advertisement">
       <ins
         ref={insRef}
         className="adsbygoogle"

@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { CheckCircle, XCircle, AlertCircle } from 'lucide-react'
-import AdBanner from './AdBanner.jsx'
-
+import { CheckCircle, XCircle } from 'lucide-react'
+import ToolHeader from './ToolHeader.jsx'
 const PAN_TYPES = {
   P:'Individual Person', C:'Company', H:'Hindu Undivided Family (HUF)',
   F:'Firm / Partnership', A:'Association of Persons (AOP)', T:'Trust',
@@ -28,113 +27,82 @@ function validatePAN(pan) {
   }
 }
 
-export default function PANValidator({ isDark }) {
+export default function PANValidator({ setActiveTab }) {
   const [input, setInput] = useState('')
   const [result, setResult] = useState(null)
 
-  const check = () => setResult(validatePAN(input))
-  const cls = isDark
+  const check = (e) => { e.preventDefault(); setResult(validatePAN(input) || { valid:false, msg:'Please enter a PAN number.' }) }
+
+  const PARTS = (r) => [
+    { chars: r ? r.series : 'ABC',     label: 'Series (A–Z)' },
+    { chars: r ? r.entityCode : 'P',   label: 'Holder type' },
+    { chars: r ? r.nameLetter : 'D',   label: 'Name initial' },
+    { chars: r ? r.serial : '1234',    label: 'Serial number' },
+    { chars: r ? r.checkChar : 'F',    label: 'Check letter' },
+  ]
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-4"
-          style={{ background:'rgba(99,102,241,0.1)', border:'1px solid rgba(99,102,241,0.25)', color:'#6366f1' }}>
-          🪪 PAN Card Validator
-        </div>
-        <h1 className={`text-3xl font-black mb-2 ${cls?'text-white':'text-slate-900'}`}>
-          Validate Your <span style={{ background:'linear-gradient(135deg,#6366f1,#a855f7)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>PAN Card</span>
-        </h1>
-        <p className={`text-sm ${cls?'text-slate-400':'text-slate-500'}`}>Check PAN format, entity type and structure breakdown</p>
-      </div>
+      <ToolHeader id="pan" subtitle="Check the PAN format and see what each part means. Runs in your browser; nothing is stored." onNavigate={setActiveTab} />
 
-      <AdBanner size="leaderboard" />
-
-      <div className="card p-6 flex flex-col gap-4">
-        <label className={`block text-sm font-semibold mb-1 ${cls?'text-slate-300':'text-slate-700'}`}>Enter PAN Number</label>
-        <div className="flex gap-3">
-          <input className="inp uppercase font-mono tracking-widest text-lg flex-1"
-            placeholder="e.g. ABCDE1234F" maxLength={10}
-            value={input} onChange={e => { setInput(e.target.value.toUpperCase()); setResult(null) }}
-            onKeyDown={e => e.key==='Enter' && check()} />
-          <button className="btn-saffron px-8" style={{ background:'linear-gradient(135deg,#6366f1,#4f46e5)' }} onClick={check}>
-            Validate
-          </button>
+      <form className="card tool-form" onSubmit={check} noValidate>
+        <div className="field">
+          <label htmlFor="pan-in">PAN number</label>
+          <input id="pan-in" className="inp inp-code" placeholder="e.g. ABCDE1234F" maxLength={10}
+            autoComplete="off" autoCapitalize="characters" spellCheck={false} value={input}
+            aria-describedby="pan-help"
+            onChange={e => { setInput(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '')); setResult(null) }} />
+          <p id="pan-help" className="help">10 characters: 5 letters, 4 digits, 1 letter.</p>
         </div>
-        <div className="flex flex-wrap gap-2 mt-1">
-          <p className={`text-xs ${cls?'text-slate-500':'text-slate-400'}`}>Format: AAAAA9999A &nbsp;|&nbsp; 5 letters + 4 digits + 1 letter</p>
-        </div>
-      </div>
+        <button type="submit" className="btn btn-primary btn-lg">Validate</button>
+      </form>
 
-      {result && (
-        result.valid ? (
-          <div className="flex flex-col gap-4">
-            <div className="card p-6 relative overflow-hidden">
-              <div className="flex items-center gap-3 mb-5">
-                <CheckCircle size={28} className="text-emerald-500" />
-                <div>
-                  <div className={`font-black text-xl ${cls?'text-white':'text-slate-900'}`}>Valid PAN Card</div>
-                  <div className="text-emerald-500 text-sm font-semibold">{result.full}</div>
-                </div>
-              </div>
-              {/* Visual PAN breakdown */}
-              <div className="flex gap-1 mb-5 flex-wrap">
-                {[
-                  { chars:result.series,     label:'Series',       color:'#6366f1' },
-                  { chars:result.entityCode, label:'Entity Type',  color:'#f97316' },
-                  { chars:result.nameLetter, label:'Name Initial', color:'#16a34a' },
-                  { chars:result.serial,     label:'Serial No.',   color:'#06b6d4' },
-                  { chars:result.checkChar,  label:'Check Digit',  color:'#ec4899' },
-                ].map(({ chars, label, color }) => (
-                  <div key={label} className="flex flex-col items-center gap-1">
-                    <div className="flex">
-                      {[...chars].map((c, i) => (
-                        <div key={i} className="w-9 h-11 rounded-lg flex items-center justify-center font-mono font-black text-lg text-white mx-0.5"
-                          style={{ background: color }}>
-                          {c}
-                        </div>
-                      ))}
-                    </div>
-                    <span className="text-xs font-semibold" style={{ color }}>{label}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {[
-                  { label:'Entity Type', val:result.entityType },
-                  { label:'Series Code', val:result.series },
-                  { label:'Name Initial', val:result.nameLetter },
-                  { label:'Serial Number', val:result.serial },
-                ].map(({ label, val }) => (
-                  <div key={label} className="p-3 rounded-xl" style={{ background: isDark?'rgba(99,102,241,0.06)':'#f8fafc', border:isDark?'1px solid rgba(99,102,241,0.15)':'1px solid #e5e7eb' }}>
-                    <div className={`text-xs font-semibold mb-0.5 ${cls?'text-slate-500':'text-slate-400'}`}>{label}</div>
-                    <div className={`font-bold text-sm ${cls?'text-white':'text-slate-900'}`}>{val}</div>
-                  </div>
-                ))}
+      <div aria-live="polite">
+        {result && (result.valid ? (
+          <div className="card result-card">
+            <div className="result-ok">
+              <CheckCircle size={26} />
+              <div>
+                <p className="font-bold text-lg">Format is correct</p>
+                <p className="text-sm">{result.full} · {result.entityType}</p>
               </div>
             </div>
+            <PanParts parts={PARTS(result)} />
+            <p className="help">A correct format does not prove the PAN is genuine. Verify it on the Income Tax portal (link below).</p>
           </div>
         ) : (
-          <div className="flex items-center gap-3 p-4 rounded-xl" style={{ background:'rgba(239,68,68,0.08)', border:'1px solid rgba(239,68,68,0.2)' }}>
-            <XCircle size={20} className="text-red-400 flex-shrink-0" />
-            <span className="text-red-400 font-medium text-sm">{result.msg}</span>
-          </div>
-        )
-      )}
-
-      <AdBanner size="in-article" />
-
-      <div className="card p-5">
-        <h3 className={`font-bold mb-3 ${cls?'text-white':'text-slate-900'}`}>PAN Entity Types</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          {Object.entries(PAN_TYPES).map(([code, name]) => (
-            <div key={code} className="flex items-center gap-2 p-2.5 rounded-xl" style={{ background:isDark?'rgba(255,255,255,0.03)':'#f8fafc', border:isDark?'1px solid rgba(99,102,241,0.1)':'1px solid #e5e7eb' }}>
-              <span className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black text-white flex-shrink-0" style={{ background:'linear-gradient(135deg,#6366f1,#a855f7)' }}>{code}</span>
-              <span className={`text-xs ${cls?'text-slate-300':'text-slate-700'}`}>{name}</span>
-            </div>
-          ))}
-        </div>
+          <div className="result-err"><XCircle size={22} /><span>{result.msg}</span></div>
+        ))}
       </div>
+
+      <section className="card p-5 sm:p-6" aria-labelledby="fmt-h">
+        <h2 id="fmt-h" className="h-section mb-4">PAN format, part by part</h2>
+        <PanParts parts={PARTS(null)} />
+        <h3 className="font-bold mt-6 mb-3" style={{ color:'var(--text)' }}>4th character: holder type</h3>
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead><tr><th>Letter</th><th>Holder type</th></tr></thead>
+            <tbody>
+              {Object.entries(PAN_TYPES).map(([code, name]) => (
+                <tr key={code}><td><span className="tag">{code}</span></td><td>{name}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function PanParts({ parts }) {
+  return (
+    <div className="pan-parts">
+      {parts.map(({ chars, label }) => (
+        <div key={label} className="pan-part">
+          <div className="flex gap-1">{[...chars].map((c, i) => <span key={i} className="pan-char">{c}</span>)}</div>
+          <span className="pan-label">{label}</span>
+        </div>
+      ))}
     </div>
   )
 }

@@ -97,8 +97,8 @@ export default function ChatBot({ isDark }) {
       <button
         onClick={() => setOpen(o => !o)}
         aria-label={open ? 'Close chat' : 'Open chat assistant'}
-        className="fixed bottom-5 right-5 z-[60] w-14 h-14 rounded-full flex items-center justify-center text-white transition-transform hover:scale-105"
-        style={{ background: 'linear-gradient(135deg,#f97316,#16a34a)', boxShadow: 'var(--shadow-lg)' }}
+        className="fixed bottom-[76px] md:bottom-5 right-4 md:right-5 z-[60] w-14 h-14 rounded-full flex items-center justify-center text-white transition-transform hover:scale-105"
+        style={{ background: 'var(--primary)', boxShadow: 'var(--shadow-lg)' }}
       >
         {open ? <X size={24} /> : <MessageCircle size={24} />}
       </button>
@@ -108,7 +108,7 @@ export default function ChatBot({ isDark }) {
         <div
           className="fixed z-[60] flex flex-col overflow-hidden"
           style={{
-            bottom: '5.5rem', right: '1.25rem',
+            bottom: 'var(--chat-panel-bottom)', right: '1rem',
             width: 'min(22rem, calc(100vw - 2rem))',
             height: 'min(32rem, calc(100vh - 8rem))',
             background: 'var(--bg-surface)',
@@ -122,7 +122,7 @@ export default function ChatBot({ isDark }) {
             style={{ borderBottom: '1px solid var(--border)' }}>
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-black text-xs"
-                style={{ background: 'linear-gradient(135deg,#f97316,#16a34a)' }}>JS</div>
+                style={{ background: 'var(--primary)' }}>JS</div>
               <div className="leading-tight">
                 <div className="font-bold text-sm" style={{ color: 'var(--text-1)' }}>JanSuvidha Assistant</div>
                 <div className="text-[10px]" style={{ color: 'var(--text-3)' }}>Ask about any of our services</div>

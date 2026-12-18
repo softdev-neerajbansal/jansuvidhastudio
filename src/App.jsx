@@ -27,6 +27,7 @@ function HomePage({ setActiveTab }) {
   return (
     <div className="flex flex-col gap-10">
       <section className="hero">
+        <span className="hero-badge">✨ 10 free tools · No login · Works on any phone</span>
         <h1 className="hero-title">Free tools for everyday Indian paperwork</h1>
         <p className="hero-sub">
           Find IFSC and PIN codes, check PAN and UPI IDs, and reach the right official website for railways, jobs, results, Aadhaar, voter ID and ration cards.
@@ -38,7 +39,7 @@ function HomePage({ setActiveTab }) {
 
       {TOOL_GROUPS.map(g => (
         <section key={g.id} aria-labelledby={`g-${g.id}`} className="flex flex-col gap-3">
-          <h2 id={`g-${g.id}`} className="h-section">{g.title}</h2>
+          <h2 id={`g-${g.id}`} className="h-section group-title">{g.title}</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {g.ids.map(id => <ToolCard key={id} id={id} onNavigate={setActiveTab} />)}
           </div>

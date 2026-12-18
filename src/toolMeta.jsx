@@ -5,26 +5,26 @@ import { Landmark, Mail, CreditCard, Smartphone, Train, Briefcase, ClipboardChec
  * keywords (English, Hindi/Hinglish words and common misspellings).
  */
 export const TOOL_META = {
-  home:    { Icon: Home,           short: 'Home' },
-  ifsc:    { Icon: Landmark,       short: 'IFSC',     tagline: 'Find any bank branch’s IFSC & MICR code',
+  home:    { Icon: Home,           c1: '#6366F1', c2: '#4338CA', short: 'Home' },
+  ifsc:    { Icon: Landmark,       c1: '#F97316', c2: '#C2410C', short: 'IFSC',     tagline: 'Find any bank branch’s IFSC & MICR code',
              keys: 'ifsc ifcs isfc ifsc code micr bank branch neft rtgs imps' },
-  upi:     { Icon: Smartphone,     short: 'UPI',      tagline: 'Check a UPI ID and the app it belongs to',
+  upi:     { Icon: Smartphone,     c1: '#14B8A6', c2: '#0F766E', short: 'UPI',      tagline: 'Check a UPI ID and the app it belongs to',
              keys: 'upi vpa gpay google pay phonepe paytm bhim payment' },
-  pan:     { Icon: CreditCard,     short: 'PAN',      tagline: 'Check PAN format and holder type',
+  pan:     { Icon: CreditCard,     c1: '#8B5CF6', c2: '#6D28D9', short: 'PAN',      tagline: 'Check PAN format and holder type',
              keys: 'pan pan card pancard income tax' },
-  pin:     { Icon: Mail,           short: 'PIN',      tagline: 'Find PIN codes and post offices',
+  pin:     { Icon: Mail,           c1: '#22C55E', c2: '#15803D', short: 'PIN',      tagline: 'Find PIN codes and post offices',
              keys: 'pin pincode pin code postal post office dak ghar zip' },
-  pnr:     { Icon: Train,          short: 'PNR',      tagline: 'PNR status link & status codes explained',
+  pnr:     { Icon: Train,          c1: '#3B82F6', c2: '#1D4ED8', short: 'PNR',      tagline: 'PNR status link & status codes explained',
              keys: 'pnr pnr status train rail railway irctc ticket' },
-  aadhar:  { Icon: Fingerprint,    short: 'Aadhaar',  tagline: 'Download, update & lock your Aadhaar',
+  aadhar:  { Icon: Fingerprint,    c1: '#10B981', c2: '#047857', short: 'Aadhaar',  tagline: 'Download, update & lock your Aadhaar',
              keys: 'aadhaar aadhar adhar adhaar aadar uidai e-aadhaar biometric' },
-  voter:   { Icon: Vote,           short: 'Voter ID', tagline: 'Register, search your name, get e-EPIC',
+  voter:   { Icon: Vote,           c1: '#A855F7', c2: '#7E22CE', short: 'Voter ID', tagline: 'Register, search your name, get e-EPIC',
              keys: 'voter voter id votar epic election matdata card' },
-  ration:  { Icon: Wheat,          short: 'Ration',   tagline: 'Card types & your state’s ration portal',
+  ration:  { Icon: Wheat,          c1: '#F59E0B', c2: '#B45309', short: 'Ration',   tagline: 'Card types & your state’s ration portal',
              keys: 'ration ration card rashan rasan nfsa pds' },
-  jobs:    { Icon: Briefcase,      short: 'Jobs',     tagline: 'Official government recruitment websites',
+  jobs:    { Icon: Briefcase,      c1: '#EC4899', c2: '#BE185D', short: 'Jobs',     tagline: 'Official government recruitment websites',
              keys: 'govt jobs government sarkari naukri nokri recruitment vacancy ssc upsc' },
-  sarkari: { Icon: ClipboardCheck, short: 'Results',  tagline: 'Exam results, admit cards & answer keys',
+  sarkari: { Icon: ClipboardCheck, c1: '#EF4444', c2: '#B91C1C', short: 'Results',  tagline: 'Exam results, admit cards & answer keys',
              keys: 'result results sarkari result exam admit card answer key cbse board' },
 }
 
@@ -38,11 +38,11 @@ export const TOOL_GROUPS = [
 /* Main tools shown in the desktop nav; the rest go in "More tools" */
 export const MAIN_NAV = ['ifsc', 'pin', 'pnr', 'aadhar', 'jobs']
 
-/** Rounded icon tile in the brand indigo */
+/** Colourful gradient icon tile — each tool has its own colour */
 export function ToolIcon({ id, size = 44, iconSize = 22 }) {
-  const { Icon } = TOOL_META[id] || TOOL_META.home
+  const { Icon, c1, c2 } = TOOL_META[id] || TOOL_META.home
   return (
-    <span className="tool-icon" style={{ width: size, height: size }} aria-hidden="true">
+    <span className="tool-icon" style={{ width: size, height: size, '--c1': c1, '--c2': c2 }} aria-hidden="true">
       <Icon size={iconSize} strokeWidth={2} />
     </span>
   )
@@ -56,6 +56,12 @@ function editDistance(a, b) {
     for (let j = 1; j <= b.length; j++)
       dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
   return dp[a.length][b.length]
+}
+
+/** CSS variables for a tool's colour (cards, headers) */
+export const toolColorVars = (id) => {
+  const { c1, c2 } = TOOL_META[id] || TOOL_META.home
+  return { '--c1': c1, '--c2': c2 }
 }
 
 /** Returns tool ids ranked by how well they match the query */

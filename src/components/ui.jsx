@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Copy, Check, ExternalLink, ShieldAlert, ChevronDown, ArrowRight, Search } from 'lucide-react'
 import { routeById } from '../routes.js'
-import { TOOL_META, ToolIcon } from '../toolMeta.jsx'
+import { TOOL_META, ToolIcon, toolColorVars } from '../toolMeta.jsx'
 import Link from './Link.jsx'
 
 /* ── Copy button ─────────────────────────────────────────── */
@@ -92,7 +92,7 @@ export function SafetyTips({ tips }) {
 export function ToolCard({ id, onNavigate }) {
   const r = routeById(id)
   return (
-    <Link to={id} onNavigate={onNavigate} className="card tool-card">
+    <Link to={id} onNavigate={onNavigate} className="card tool-card" style={toolColorVars(id)}>
       <ToolIcon id={id} size={44} iconSize={22} />
       <span className="tool-card-name">{r.name}</span>
       <span className="tool-card-desc">{TOOL_META[id]?.tagline}</span>

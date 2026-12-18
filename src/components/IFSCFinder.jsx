@@ -400,7 +400,7 @@ export default function IFSCFinder({ isDark, setActiveTab }) {
             <div className="flex gap-3">
               <div className="relative flex-1">
                 <input id="ifsc-in" autoComplete="off" autoCapitalize="characters" spellCheck={false}
-                  className="inp inp-code uppercase"
+                  className="inp inp-code"
                   placeholder="e.g. SBIN0005943"
                   value={ifscQuery}
                   onChange={e => { setIfscQuery(e.target.value.toUpperCase()); setIfscErr('') }}

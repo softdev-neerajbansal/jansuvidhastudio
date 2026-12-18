@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Admin – Job updates & alerts</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; background: #F5F3FF; color: #1E1B4B; }
+  header { background: linear-gradient(135deg,#4F46E5,#7C3AED 55%,#C026D3); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  header h1 { margin: 0; font-size: 18px; }
+  main { max-width: 980px; margin: 0 auto; padding: 18px; display: grid; gap: 16px; }
+  .card { background: #fff; border: 1px solid #E0E7FF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 8px rgba(30,27,75,0.05); }
+  h2 { margin: 0 0 12px; font-size: 17px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
+  input, select, textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1.5px solid #C7D2FE; border-radius: 10px; font: inherit; background: #fff; }
+  textarea { min-height: 70px; }
+  .row { display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .row { grid-template-columns: 1fr 1fr; } }
+  button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; background: linear-gradient(135deg,#4F46E5,#7C3AED); color: #fff; }
+  button.ghost { background: #EEF2FF; color: #3730A3; }
+  button.danger { background: #FEE2E2; color: #B91C1C; min-height: 34px; padding: 0 12px; font-size: 13px; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .check { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-weight: 600; }
+  .check input { width: 20px; min-height: 20px; }
+  .msg { padding: 10px 14px; border-radius: 10px; margin-top: 10px; font-weight: 600; display: none; }
+  .msg.ok { display: block; background: #DCFCE7; color: #166534; } .msg.err { display: block; background: #FEE2E2; color: #991B1B; }
+  .item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #EEF2FF; }
+  .item:first-child { border-top: 0; }
+  .item a { color: #1E1B4B; text-decoration: none; font-weight: 600; } .item a:hover { text-decoration: underline; }
+  .meta { font-size: 12px; color: #6B7280; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #EEF2FF; color: #4338CA; margin-right: 6px; }
+  .tag.new { background: #FEE2E2; color: #B91C1C; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; } td { padding: 6px 4px; border-top: 1px solid #EEF2FF; vertical-align: top; }
+  #login { max-width: 380px; margin: 60px auto; }
+  .hidden { display: none !important; }
+  .flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body>
+<header><h1>JanSuvidha · Job updates admin</h1><button class="ghost hidden" id="logout">Log out</button></header>
+
+<div id="login" class="card">
+  <h2>Admin login</h2>
+  <form id="loginForm">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required />
+    <div style="margin-top:14px"><button type="submit">Log in</button></div>
+    <div class="msg" id="loginMsg"></div>
+  </form>
+</div>
+
+<main id="app" class="hidden">
+  <section class="card">
+    <h2>➕ Add an update</h2>
+    <form id="addForm">
+      <label for="aTitle">Headline (copy the notice title from the official site)</label>
+      <input id="aTitle" required maxlength="240" placeholder="e.g. SSC CGL 2027 Notification released" />
+      <label for="aUrl">Official link (https://…)</label>
+      <input id="aUrl" type="url" required placeholder="https://ssc.gov.in/…" />
+      <div class="row">
+        <div><label for="aSrc">Source</label><input id="aSrc" required maxlength="60" placeholder="e.g. SSC" /></div>
+        <div><label for="aCat">Category</label><select id="aCat"></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="aPush" checked /> Send push notification to this category</label>
+      <button type="submit">Add update</button>
+      <div class="msg" id="addMsg"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>🔔 Send a custom notification</h2>
+    <form id="pushForm">
+      <div class="row">
+        <div><label for="pHead">Heading (max 60)</label><input id="pHead" required maxlength="60" placeholder="e.g. Railway Group D admit card out" /></div>
+        <div><label for="pCat">Send to</label><select id="pCat"><option value="">Everyone</option></select></div>
+      </div>
+      <label for="pMsg">Message (max 180)</label>
+      <textarea id="pMsg" required maxlength="180"></textarea>
+      <label for="pUrl">Opens link (leave empty = Government Jobs page)</label>
+      <input id="pUrl" type="url" placeholder="https://jansuvidhastudio.mantrikatech.com/government-jobs/" />
+      <div style="margin-top:12px"><button type="submit">Send notification</button></div>
+      <div class="msg" id="pushMsg"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="flex" style="justify-content:space-between">
+      <h2 style="margin:0">📰 Updates <span class="meta" id="updated"></span></h2>
+      <div class="flex">
+        <button class="ghost" id="runNow">Check official sites now</button>
+        <button class="ghost" id="reload">Refresh</button>
+      </div>
+    </div>
+    <div class="msg" id="runMsg"></div>
+    <div id="list" style="margin-top:10px"></div>
+  </section>
+
+  <section class="card">
+    <h2>📊 Status</h2>
+    <p class="meta" id="pushInfo"></p>
+    <h3 style="font-size:14px;margin:12px 0 4px">Last check per source</h3>
+    <table id="report"></table>
+    <h3 style="font-size:14px;margin:16px 0 4px">Recent notifications</h3>
+    <table id="pushlog"></table>
+  </section>
+</main>
+
+<script>
+const API = '/api/news-admin.php'
+const $ = (id) => document.getElementById(id)
+let PW = sessionStorage.getItem('jss-admin') || ''
+let CATS = {}
+
+async function call(action, body = {}) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: PW, action, ...body }) })
+  const j = await r.json().catch(() => ({ error: 'Server error (' + r.status + ')' }))
+  if (r.status === 401) { logout(); throw new Error('Wrong password') }
+  if (!r.ok) throw new Error(j.error || j.info || 'Request failed')
+  return j
+}
+function show(el, ok, text) { el.className = 'msg ' + (ok ? 'ok' : 'err'); el.textContent = text }
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+const when = (t) => new Date(t * 1000).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+
+async function load() {
+  const d = await call('list')
+  CATS = d.categories
+  if (!$('aCat').options.length) for (const [k, v] of Object.entries(CATS)) { $('aCat').add(new Option(v, k)); $('pCat').add(new Option(v, k)) }
+  $('updated').textContent = d.updated ? '· last checked ' + when(d.updated) : ''
+  $('pushInfo').textContent = (d.pushConfigured ? '✅ Push service connected.' : '⚠️ Push key missing on server.') + ' Auto notifications sent today: ' + d.pushesToday + ' (max 6/day).'
+  $('list').innerHTML = d.items.length ? d.items.map(i => `
+    <div class="item">
+      <div style="flex:1;min-width:0">
+        <div class="meta"><span class="tag">${esc(i.srcName)}</span><span class="tag">${esc(CATS[i.cat] || i.cat)}</span>${i.seed ? '' : '<span class="tag new">new</span>'}${i.manual ? '<span class="tag">manual</span>' : ''} ${when(i.at)}</div>
+        <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
+      </div>
+      <button class="danger" data-del="${esc(i.id)}">Delete</button>
+    </div>`).join('') : '<p class="meta">No updates yet. Click “Check official sites now”.</p>'
+  $('report').innerHTML = Object.entries(d.report || {}).map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('')
+  $('pushlog').innerHTML = (d.pushlog || []).map(p => `<tr><td>${when(p.at)}</td><td>${p.ok ? '✅' : '❌'} <b>${esc(p.heading)}</b><br><span class="meta">${esc(p.message)} · ${esc(p.cat ? CATS[p.cat] : 'Everyone')} · ${esc(p.info)}</span></td></tr>`).join('') || '<tr><td class="meta">None yet</td></tr>'
+}
+
+function enter() { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('logout').classList.remove('hidden') }
+function logout() { PW = ''; sessionStorage.removeItem('jss-admin'); $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('logout').classList.add('hidden') }
+
+$('loginForm').onsubmit = async (e) => {
+  e.preventDefault(); PW = $('pw').value
+  try { await load(); sessionStorage.setItem('jss-admin', PW); enter() } catch (err) { show($('loginMsg'), false, err.message) }
+}
+$('logout').onclick = logout
+$('reload').onclick = () => load().catch(e => show($('runMsg'), false, e.message))
+
+$('addForm').onsubmit = async (e) => {
+  e.preventDefault(); const b = e.submitter; b.disabled = true
+  try {
+    const r = await call('add', { title: $('aTitle').value, url: $('aUrl').value, source: $('aSrc').value, cat: $('aCat').value, push: $('aPush').checked })
+    show($('addMsg'), true, 'Added.' + (r.push ? (r.push[0] ? ' Notification sent.' : ' Notification failed: ' + r.push[1]) : ''))
+    $('aTitle').value = ''; $('aUrl').value = ''; load()
+  } catch (err) { show($('addMsg'), false, err.message) } finally { b.disabled = false }
+}
+
+$('pushForm').onsubmit = async (e) => {
+  e.preventDefault()
+  const to = $('pCat').value ? CATS[$('pCat').value] + ' subscribers' : 'EVERY subscriber'
+  if (!confirm('Send this notification to ' + to + '?')) return
+  const b = e.submitter; b.disabled = true
+  try {
+    const r = await call('push', { heading: $('pHead').value, message: $('pMsg').value, url: $('pUrl').value, cat: $('pCat').value })
+    show($('pushMsg'), true, 'Sent (' + r.info + ')'); load()
+  } catch (err) { show($('pushMsg'), false, err.message) } finally { b.disabled = false }
+}
+
+$('runNow').onclick = async (e) => {
+  const b = e.currentTarget; b.disabled = true; b.textContent = 'Checking… (up to 1 min)'
+  try {
+    const r = await call('run', { push: true })
+    show($('runMsg'), true, 'Done. New updates: ' + r.new + (Object.keys(r.push || {}).length ? ' · notifications: ' + Object.values(r.push).join(', ') : ''))
+    load()
+  } catch (err) { show($('runMsg'), false, err.message) } finally { b.disabled = false; b.textContent = 'Check official sites now' }
+}
+
+$('list').onclick = async (e) => {
+  const id = e.target.dataset?.del; if (!id) return
+  if (!confirm('Delete this update? It will not come back automatically.')) return
+  try { await call('delete', { id }); load() } catch (err) { show($('runMsg'), false, err.message) }
+}
+
+if (PW) load().then(enter).catch(() => logout())
+</script>
+</body>
+</html>

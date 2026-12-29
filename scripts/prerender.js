@@ -132,12 +132,14 @@ for (const route of ROUTES) {
 }
 fs.writeFileSync(path.join(DIST, '404.html'), render(NOT_FOUND))
 
-/* Sitemap */
+/* Sitemap. Pages with the hourly job/result feed change every day, so they get the build date. */
+const BUILD_DATE = new Date().toISOString().slice(0, 10)
+const LIVE_FEED = new Set(['jobs', 'sarkari', 'home'])
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${ROUTES.map(r => `  <url>
     <loc>${SITE_URL}${r.path}</loc>
-    <lastmod>${CONTENT_UPDATED}</lastmod>
+    <lastmod>${LIVE_FEED.has(r.id) ? BUILD_DATE : CONTENT_UPDATED}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`).join('\n')}

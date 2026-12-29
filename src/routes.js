@@ -10,7 +10,7 @@ export const SITE_NAME = 'JanSuvidhaStudio'
 export const CONTACT_EMAIL = 'info@mantrikatech.com'
 
 /* Bump when page text changes — used as <lastmod> in sitemap.xml */
-export const CONTENT_UPDATED = '2026-12-11'
+export const CONTENT_UPDATED = '2026-12-29'
 
 /*
  * kind: 'home' | 'tool' | 'info'
@@ -50,12 +50,12 @@ export const ROUTES = [
   { id:'jobs', kind:'tool', path:'/government-jobs/', name:'Government Jobs',
     title:`Government Jobs – Official Recruitment Websites | ${SITE_NAME}`,
     desc:'Official recruitment websites for central and state government jobs in India – UPSC, SSC, railways, banking, defence, police and teaching – plus tips to avoid job scams.',
-    priority:'0.8', changefreq:'weekly' },
+    priority:'0.8', changefreq:'daily' },
 
   { id:'sarkari', kind:'tool', path:'/govt-exam-results/', name:'Govt Exam Results',
     title:`Sarkari Exam Results & Admit Cards – Official Links | ${SITE_NAME}`,
     desc:'Official websites to check government exam results, admit cards and answer keys for UPSC, SSC, railways, banking, CBSE and state exams, with tips on checking results.',
-    priority:'0.8', changefreq:'weekly' },
+    priority:'0.8', changefreq:'daily' },
 
   { id:'ration', kind:'tool', path:'/ration-card/', name:'Ration Card',
     title:`Ration Card – Types, Status Check & State Portals | ${SITE_NAME}`,
